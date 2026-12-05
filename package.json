@@ -1,0 +1,30 @@
+{
+  "name": "ruknsoft-kbb-pro",
+  "version": "2.0.0",
+  "description": "RuknSoft Desktop Application",
+  "author": "RuknSoft",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.ruknsoft.app",
+    "productName": "RuknSoft",
+    "npmRebuild": false,
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    }
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}

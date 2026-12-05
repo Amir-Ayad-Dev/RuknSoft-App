@@ -1,0 +1,3990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiro • Besho • Bob — RuknSoft Enterprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #060b19;
+      --navy-900: #0d1633;
+      --navy-800: #162452;
+      --navy-700: #1f3270;
+      --gold-600: #b45309;
+      --gold-500: #d97706;
+      --gold-400: #f59e0b;
+      --gold-300: #fcd34d;
+      --gold-100: #fef3c7;
+      --gold-50: #fffbeb;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+
+      --add-green: #10b981;
+      --add-green-hover: #059669;
+      --edit-sky: #38bdf8;
+      --edit-sky-hover: #0ea5e9;
+      --del-red: #ef4444;
+      --del-red-hover: #dc2626;
+
+      --exp-accent: #e11d48;
+      --exp-accent-dark: #be123c;
+      --exp-bg: #fff1f2;
+      --exp-border: #fda4af;
+
+      --wh-new: #d97706;
+      --wh-k18: #0284c7;
+      --wh-k24: #b45309;
+      --wh-bullion: #0f766e;
+      --wh-kasr: #7c3aed;
+      --wh-cash: #059669;
+
+      --ink-blue: #1d4ed8;
+      --ink-blue-bg: #eff6ff;
+      --ink-red: #b91c1c;
+      --ink-red-bg: #fef2f2;
+
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #f8fafc 0%, #eef2f7 100%);
+      color: var(--text);
+      direction: rtl;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= شاشة الدخول (Login Gate) ================= */
+    .login-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 20% 20%, #162452 0%, #060b19 65%, #02050d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-gate.unlocked {
+      display: none !important;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(13, 22, 51, 0.94);
+      border: 1.5px solid rgba(252, 211, 77, 0.35);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(245, 158, 11, 0.15);
+      color: #fff;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .login-emblem {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 48%, #b45309 100%);
+      color: var(--navy-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 900;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.5);
+    }
+
+    .login-title {
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      direction: ltr;
+      background: linear-gradient(115deg, #fde68a 0%, #f59e0b 45%, #ffffff 70%, #fcd34d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .login-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 22px;
+      letter-spacing: 1px;
+    }
+
+    .login-field {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(252, 211, 77, 0.3);
+      background: rgba(6, 11, 25, 0.85);
+      color: #fff;
+      font-family: 'JetBrains Mono', 'Cairo', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .login-input:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    .login-input[readonly] {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fcd34d;
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+
+    .login-error {
+      background: rgba(225, 29, 72, 0.2);
+      border: 1px solid #fb7185;
+      color: #fecdd3;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+      color: var(--navy-950);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+      transition: transform 0.1s ease;
+    }
+
+    .login-btn:active { transform: scale(0.98); }
+
+    .login-foot {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #64748b;
+      direction: ltr;
+    }
+
+    /* ================= الشريط العلوي ================= */
+    .topbar {
+      background: linear-gradient(100deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: #fff;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 24px rgba(6, 11, 25, 0.28);
+      border-bottom: 1.5px solid rgba(252, 211, 77, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 48%, #b45309 100%);
+      color: var(--navy-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.45), inset 0 1px 2px rgba(255,255,255,0.8);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, 'Times New Roman', serif;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      direction: ltr;
+      line-height: 1.15;
+      background: linear-gradient(
+        115deg,
+        #fde68a 0%,
+        #f59e0b 22%,
+        #ffffff 44%,
+        #fcd34d 62%,
+        #d97706 82%,
+        #fef08a 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(251, 191, 36, 0.35));
+      animation: goldShimmer 5.5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      opacity: 0.88;
+      direction: ltr;
+      margin-top: 2px;
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+      color: var(--navy-950);
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+    }
+
+    .nav-tab.tab-expenses {
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(225, 29, 72, 0.18);
+      color: #fecdd3;
+    }
+
+    .nav-tab.tab-expenses:hover {
+      background: rgba(225, 29, 72, 0.34);
+      color: #fff;
+    }
+
+    .nav-tab.tab-expenses.active {
+      background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+      color: #fff;
+      border-color: #fda4af;
+      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.45);
+    }
+
+    .nav-tab.tab-trash {
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(180, 83, 9, 0.2);
+      color: #fde68a;
+    }
+
+    .nav-tab.tab-trash.active {
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+      color: #fff;
+    }
+
+    .trash-pill-count {
+      background: #ef4444;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 99px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 22px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      border-right: 4px solid var(--navy-800);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kpi-card.gold { border-right-color: var(--gold-400); }
+    .kpi-card.cash { border-right-color: #0ea5e9; }
+    .kpi-card.green { border-right-color: var(--add-green); }
+    .kpi-card.navy { border-right-color: var(--navy-700); }
+    .kpi-card.purple { border-right-color: var(--wh-kasr); }
+    .kpi-card.expense-card {
+      border-right-color: var(--exp-accent);
+      background: linear-gradient(135deg, #ffffff 0%, #fff1f2 100%);
+      border-color: #fecdd3;
+    }
+
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .kpi-value { font-size: 21px; font-weight: 900; direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel.expense-panel {
+      border-color: var(--exp-border);
+      box-shadow: 0 6px 22px rgba(225, 29, 72, 0.08);
+    }
+
+    .panel.expense-panel .panel-header {
+      background: linear-gradient(90deg, #fff1f2 0%, #ffffff 100%);
+      border-bottom-color: #fecdd3;
+    }
+
+    .panel-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-body { padding: 16px 18px; }
+
+    .crud-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .crud-slot-start { display: flex; justify-content: flex-start; gap: 8px; }
+    .crud-slot-center { display: flex; justify-content: center; gap: 8px; }
+    .crud-slot-end { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .crud-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.16s ease, background 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-add {
+      background: var(--add-green);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+    }
+    .btn-add:hover { background: var(--add-green-hover); box-shadow: 0 5px 14px rgba(16, 185, 129, 0.36); }
+
+    .btn-edit {
+      background: var(--edit-sky);
+      color: #082f49;
+      box-shadow: 0 3px 10px rgba(56, 189, 248, 0.32);
+    }
+    .btn-edit:hover { background: var(--edit-sky-hover); color: #ffffff; box-shadow: 0 5px 14px rgba(14, 165, 233, 0.38); }
+
+    .btn-delete {
+      background: var(--del-red);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(239, 68, 68, 0.28);
+    }
+    .btn-delete:hover { background: var(--del-red-hover); box-shadow: 0 5px 14px rgba(220, 38, 38, 0.36); }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: #fde68a;
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      box-shadow: 0 4px 12px rgba(13, 22, 51, 0.22);
+    }
+    .btn-pdf:hover {
+      background: linear-gradient(135deg, var(--navy-800) 0%, #273e8a 100%);
+      box-shadow: 0 6px 16px rgba(13, 22, 51, 0.3);
+    }
+
+    .btn-gold { background: var(--gold-400); color: var(--navy-950); }
+    .btn-gold:hover { background: var(--gold-300); }
+    .btn-ghost { background: #e2e8f0; color: var(--text); }
+    .btn-ghost:hover { background: #cbd5e1; }
+    .btn-outline { background: rgba(255,255,255,0.1); color: #fde68a; border: 1px solid rgba(252,211,77,0.3); }
+    .btn-outline:hover { background: rgba(255,255,255,0.18); }
+    .btn-lock { background: rgba(239, 68, 68, 0.2); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.45); }
+    .btn-lock:hover { background: #dc2626; color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { padding: 4px 9px; font-size: 11px; border-radius: 6px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: #475569; }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--edit-sky-hover);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .toggle-ink {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 40px;
+    }
+
+    .ink-btn {
+      border: none;
+      background: #f8fafc;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 6px;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .ink-btn.active-blue { background: var(--ink-blue); color: #fff; }
+    .ink-btn.active-red { background: var(--ink-red); color: #fff; }
+
+    .edit-mode-banner {
+      background: #e0f2fe;
+      border: 1.5px solid var(--edit-sky);
+      color: #0369a1;
+      padding: 8px 14px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .preview-strip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--gold-50);
+      border: 1px dashed var(--gold-400);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .preview-pills { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .preview-pill strong { color: var(--navy-900); direction: ltr; display: inline-block; }
+
+    .wh-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .wh-badge.new { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .wh-badge.k18 { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .wh-badge.k24 { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .wh-badge.bullion { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .wh-badge.kasr { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .wh-badge.cash { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .wh-badge.exp { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; }
+
+    .wage-tag {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 99px;
+      margin-left: 5px;
+    }
+
+    .wh-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wh-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+    }
+
+    .wh-card.wh-new::before { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
+    .wh-card.wh-kasr::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+    .wh-card.wh-cash::before { background: linear-gradient(90deg, #059669, #34d399); }
+
+    .wh-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wh-card-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wh-big-num {
+      font-size: 26px;
+      font-weight: 900;
+      direction: ltr;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy-950);
+    }
+
+    .wh-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+
+    .wh-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #475569;
+    }
+
+    .wh-row strong {
+      direction: ltr;
+      color: var(--text);
+    }
+
+    .karat-subgrid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .karat-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 4px solid var(--gold-400);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .karat-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .karat-box.kb-21 { border-top-color: #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
+    .karat-box.kb-18 { border-top-color: #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); }
+    .karat-box.kb-24 { border-top-color: #ea580c; background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%); }
+    .karat-box.kb-bullion { border-top-color: #0f766e; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+
+    .karat-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .karat-box-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--navy-900);
+    }
+
+    .karat-box-val {
+      font-size: 20px;
+      font-weight: 900;
+      direction: ltr;
+      text-align: right;
+      color: var(--navy-950);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .karat-box-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11.5px;
+      color: #475569;
+      padding-top: 5px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .karat-box-meta div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .karat-box-meta strong {
+      direction: ltr;
+      color: var(--text);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--navy-900);
+      color: #fde68a;
+      border-color: var(--navy-900);
+    }
+
+    .exp-quick-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .exp-tag-btn {
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .exp-tag-btn:hover {
+      background: #e11d48;
+      color: #fff;
+      border-color: #e11d48;
+    }
+
+    .table-scroll { width: 100%; overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+    thead th {
+      background: var(--navy-900);
+      color: #fff;
+      padding: 11px 8px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      border-left: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .expense-panel thead th {
+      background: linear-gradient(90deg, #881337 0%, #be123c 100%);
+      color: #fff;
+    }
+
+    tbody td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid #f1f5f9;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #fffbeb; }
+    tbody tr.row-selected {
+      background: #e0f2fe !important;
+      outline: 2px solid var(--edit-sky);
+      outline-offset: -2px;
+    }
+
+    .num { direction: ltr; unicode-bidi: embed; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .text-right { text-align: right !important; }
+
+    tr.ink-blue td { color: var(--ink-blue); }
+    tr.ink-red td { color: var(--ink-red); }
+    tr.ink-blue .ink-dot { background: var(--ink-blue); }
+    tr.ink-red .ink-dot { background: var(--ink-red); }
+
+    .ink-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; }
+    .gram-col { font-weight: 900; font-size: 14px; }
+    .milli-col { font-weight: 700; font-size: 13px; background: rgba(241,245,249,0.55); }
+    .bal-col { background: #f1f5f9; font-weight: 800; color: var(--navy-900) !important; }
+
+    .row-actions-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    tr.total-row { cursor: default; }
+    tr.total-row td {
+      background: var(--gold-100) !important;
+      color: var(--navy-950) !important;
+      font-weight: 900;
+      font-size: 14px;
+      border-top: 2px solid var(--gold-400);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state .e-icon { font-size: 38px; margin-bottom: 8px; opacity: 0.75; }
+    .empty-state h3 { font-size: 16px; color: var(--navy-900); margin-bottom: 4px; }
+    .empty-state p { font-size: 13px; }
+
+    .ledger-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .cust-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 600px;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .cust-item {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.14s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cust-item:hover { border-color: var(--gold-400); background: var(--gold-50); }
+    .cust-item.active {
+      border-color: var(--edit-sky-hover);
+      background: #f0f9ff;
+      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.14);
+    }
+
+    .cust-item-name { font-size: 14px; font-weight: 800; color: var(--navy-900); }
+    .cust-item-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+    .legend-bar { display: flex; gap: 10px; align-items: center; font-size: 12px; font-weight: 700; flex-wrap: wrap; }
+    .legend-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; }
+    .legend-chip.blue { background: var(--ink-blue-bg); color: var(--ink-blue); }
+    .legend-chip.red { background: var(--ink-red-bg); color: var(--ink-red); }
+
+    .receipt-layout {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .receipt-paper {
+      background: #fff;
+      border: 2px solid var(--navy-900);
+      border-top: 6px solid var(--gold-400);
+      border-radius: 14px;
+      padding: 26px 28px;
+      max-width: 700px;
+      margin: 0 auto;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .receipt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-brand-mini {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy-900);
+      letter-spacing: 1.5px;
+      direction: ltr;
+    }
+
+    .receipt-title { font-size: 22px; font-weight: 900; color: var(--gold-600); }
+
+    .receipt-transfer-badge {
+      background: var(--ink-blue-bg);
+      border: 1.5px solid var(--ink-blue);
+      color: var(--ink-blue);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .receipt-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .receipt-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .receipt-table th {
+      background: var(--navy-900);
+      color: #fde68a;
+      border: 1px solid var(--navy-900);
+      padding: 10px;
+      font-size: 14px;
+    }
+    .receipt-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .receipt-total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .receipt-notes {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #475569;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .backup-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .backup-path {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 11px;
+      background: #0f172a;
+      color: #fde68a;
+      padding: 8px 10px;
+      border-radius: 8px;
+      direction: ltr;
+      word-break: break-all;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 11, 25, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      background: var(--navy-900);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close { background: none; border: none; color: #cbd5e1; font-size: 22px; cursor: pointer; }
+    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 75vh; overflow-y: auto; }
+    .modal-footer { padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+
+    .calc-result {
+      background: var(--gold-50);
+      border: 2px solid var(--gold-400);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .calc-result .big { font-size: 28px; font-weight: 900; color: var(--navy-900); direction: ltr; }
+
+    .corp-footer {
+      background: linear-gradient(100deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #cbd5e1;
+      border-top: 2px solid rgba(245, 158, 11, 0.4);
+      padding: 16px 26px;
+      margin-top: auto;
+    }
+
+    .corp-footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .corp-copy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      direction: ltr;
+    }
+
+    .corp-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(252, 211, 77, 0.12));
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      color: #fde68a;
+      padding: 3px 10px;
+      border-radius: 7px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 900;
+      font-size: 12.5px;
+      letter-spacing: 1px;
+    }
+
+    .corp-author {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-weight: 700;
+      color: #f8fafc;
+      direction: ltr;
+      unicode-bidi: embed;
+      letter-spacing: 0.25px;
+    }
+
+    .corp-license {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(252, 211, 77, 0.24);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 11.5px;
+      color: #94a3b8;
+      direction: ltr;
+    }
+
+    .corp-license .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      display: inline-block;
+    }
+
+    .corp-license strong {
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: var(--navy-900);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { background: var(--add-green-hover); }
+    .toast.info { background: var(--edit-sky-hover); }
+    .toast.error { background: var(--del-red); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1080px) {
+      .karat-subgrid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid, .kpi-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .ledger-layout, .receipt-layout { grid-template-columns: 1fr; }
+      .cust-list { max-height: 220px; }
+    }
+
+    @media (max-width: 620px) {
+      .kpi-grid, .kpi-grid-3, .karat-subgrid { grid-template-columns: 1fr; }
+      .brand-title { font-size: 18px; }
+      .crud-bar { grid-template-columns: 1fr; }
+      .crud-slot-start, .crud-slot-center, .crud-slot-end { justify-content: center; }
+      .corp-footer-inner { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= شاشة تسجيل الدخول المحمية ================= -->
+  <div id="login-gate" class="login-gate">
+    <div class="login-card">
+      <div class="login-emblem">✦</div>
+      <div class="login-title">Kiro • Besho • Bob</div>
+      <div class="login-sub">RUKNSOFT ENTERPRISE SECURITY VAULT</div>
+
+      <form onsubmit="handleLoginSubmit(event)">
+        <div class="login-field">
+          <label>اسم المستخدم (مثبّت للنظام)</label>
+          <input type="text" id="login-username" class="login-input" value="ruknsoft" readonly>
+        </div>
+
+        <div class="login-field">
+          <label>كلمة المرور (Password)</label>
+          <input type="password" id="login-password" class="login-input" placeholder="••••" autofocus required>
+        </div>
+
+        <div id="login-error" class="login-error">❌ كلمة المرور غير صحيحة! حاول مرة أخرى.</div>
+
+        <button type="submit" class="login-btn">🔓 فتح النظام</button>
+      </form>
+
+      <div class="login-foot">Protected Desktop Edition • RuknSoft © 2026</div>
+    </div>
+  </div>
+
+  <!-- ================= الشريط العلوي ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem">✦</div>
+      <div class="brand-text">
+        <div class="brand-title">Kiro • Besho • Bob</div>
+        <div class="brand-sub">Powered by RuknSoft</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-view="daily" onclick="switchView('daily')">📋 شيت سداد</button>
+      <button class="nav-tab" data-view="ledger" onclick="switchView('ledger')">📒 دفتر العملاء</button>
+      <button class="nav-tab" data-view="warehouse" onclick="switchView('warehouse')">🏛️ المخزن</button>
+      <button class="nav-tab tab-expenses" data-view="expenses" onclick="switchView('expenses')">💸 المصروفات</button>
+      <button class="nav-tab" data-view="receipt" onclick="switchView('receipt')">🧾 بيان سداد</button>
+      <button class="nav-tab tab-trash" data-view="trash" onclick="switchView('trash')">
+        🗑️ سلة المحذوفات
+        <span class="trash-pill-count" id="trash-badge-count">0</span>
+      </button>
+    </nav>
+
+    <div class="topbar-tools">
+      <button class="btn btn-outline btn-sm" onclick="openBackupModal()">🛡️ النسخ الاحتياطي</button>
+      <button class="btn btn-outline btn-sm" onclick="openCalcModal()">🧮 حاسبة العيارات</button>
+      <button class="btn btn-lock btn-sm" onclick="lockApplication()" title="قفل البرنامج بكلمة المرور">🔒 قفل</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= شيت سداد ================= -->
+    <section id="view-daily" class="view-section">
+
+      <div class="kpi-grid" style="margin-bottom:14px;">
+        <div class="kpi-card gold">
+          <span class="kpi-label">إجمالي حركات اليومية (موحّد عيار 21)</span>
+          <span class="kpi-value" id="kpi-daily-gold">0.000 جم</span>
+          <span class="kpi-sub">ترحيل فوري إلى مخزن ع21 / 18 / 24 / سبائك والكسر</span>
+        </div>
+        <div class="kpi-card cash">
+          <span class="kpi-label">إجمالي النقدية والقطعيات</span>
+          <span class="kpi-value" id="kpi-daily-cash">0 ج.م</span>
+          <span class="kpi-sub">مرتبط تلقائياً بمخزن النقدية</span>
+        </div>
+        <div class="kpi-card green">
+          <span class="kpi-label">صافي الأجور (بعد خصم المصروفات)</span>
+          <span class="kpi-value" id="kpi-daily-net-wages">0 ج.م</span>
+          <span class="kpi-sub" id="kpi-daily-wages-sub">أجور: 0 − مصروفات: 0</span>
+        </div>
+        <div class="kpi-card navy">
+          <span class="kpi-label">العملاء والعمليات</span>
+          <span class="kpi-value" id="kpi-cust-tx">0 عميل • 0 عملية</span>
+          <span class="kpi-sub">مرتبة من الأحدث إلى الأقدم</span>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px;" id="daily-form-panel">
+        <div class="panel-header">
+          <div class="panel-title" id="daily-form-heading">➕ تسجيل حركة جديدة في شيت سداد</div>
+          <div class="legend-bar">
+            <span class="legend-chip blue"><span class="ink-dot" style="background:var(--ink-blue)"></span> أزرق: سداد / توريد / قطع (داخل للمخزن / له)</span>
+            <span class="legend-chip red"><span class="ink-dot" style="background:var(--ink-red)"></span> أحمر: شغل / أجرة (خارج من المخزن / عليه)</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="edit-banner" class="edit-mode-banner hidden">
+            <span id="edit-banner-text">✏️ جاري تعديل العملية المحددة</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="cancelEditTx()">إلغاء التعديل</button>
+          </div>
+
+          <form id="daily-form" onsubmit="saveDailyEntry(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label>التاريخ</label>
+                <input type="date" id="f-date" required>
+              </div>
+              <div class="field">
+                <label>اسم العميل</label>
+                <input type="text" id="f-customer" list="customers-datalist" placeholder="اكتب أو اختر اسم العميل..." required>
+                <datalist id="customers-datalist"></datalist>
+              </div>
+              <div class="field">
+                <label>اتجاه الحركة (اللون)</label>
+                <div class="toggle-ink">
+                  <button type="button" id="ink-blue-btn" class="ink-btn active-blue" onclick="setFormInk('blue')">أزرق (وارد / سداد)</button>
+                  <button type="button" id="ink-red-btn" class="ink-btn" onclick="setFormInk('red')">أحمر (صادر / أجرة)</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>نوع الحركة (التوجيه التلقائي للمخزن)</label>
+                <select id="f-type" onchange="onMoveTypeChange(true)">
+                  <option value="k21">ذهب عيار 21 ⬅ مخزن ع21</option>
+                  <option value="k18">ذهب عيار 18 (تحويل لـ 21) ⬅ مخزن ع18</option>
+                  <option value="k24">ذهب عيار 24 (تحويل لـ 21) ⬅ مخزن ع24</option>
+                  <option value="bullion">سبائك / تحليل مخصص ⬅ مخزن السبائك</option>
+                  <option value="kasr">كسر ⬅ مخزن كسر</option>
+                  <option value="cut">قطع ذهب عيار 21 (وزن × سعر) ⬅ مخزن ع21</option>
+                  <option value="transfer">حوالة ذهب عيار 21 ⬅ مخزن ع21</option>
+                  <option value="wage">أجرة (مكسب) ⬅ مخزن نقدية</option>
+                  <option value="cash">سداد نقدي / حوالة بنكية ⬅ مخزن نقدية</option>
+                </select>
+              </div>
+              <div class="field" id="wrap-weight">
+                <label id="lbl-weight">الوزن (جرام)</label>
+                <input type="number" step="0.001" min="0" id="f-weight" placeholder="مثلاً: 50" oninput="updateLiveCalc()">
+              </div>
+              <div class="field hidden" id="wrap-assay">
+                <label id="lbl-assay">رقم التحليل / العيار</label>
+                <input type="number" step="0.1" min="100" max="1000" id="f-assay" value="875" placeholder="875 = ع21 | 859 | 999.9" oninput="updateLiveCalc()">
+              </div>
+              <div class="field hidden" id="wrap-price">
+                <label>سعر الجرام للقطع</label>
+                <input type="number" step="1" min="0" id="f-price" placeholder="مثلاً: 5950" oninput="updateLiveCalc()">
+              </div>
+              <div class="field" id="wrap-fees">
+                <label id="lbl-fees">أجور / مصنعية (ج.م)</label>
+                <input type="number" step="1" min="0" id="f-fees" placeholder="0" oninput="updateLiveCalc()">
+              </div>
+              <div class="field hidden" id="wrap-cash">
+                <label>مبلغ النقدية / الحوالة (ج.م)</label>
+                <input type="number" step="1" min="0" id="f-cash" placeholder="مثلاً: 250000" oninput="updateLiveCalc()">
+              </div>
+              <div class="field" style="grid-column: span 2;">
+                <label>البيان / الصنف / الملاحظات</label>
+                <input type="text" id="f-note" placeholder="اكتب تفاصيل الصنف أو العيار أو السبائك أو الأجرة...">
+              </div>
+            </div>
+
+            <div class="preview-strip">
+              <div class="preview-pills">
+                <span class="preview-pill">المخزن المستهدف: <span id="calc-wh-badge" class="wh-badge new">✨ مخزن عيار 21</span></span>
+                <span class="preview-pill">صافي الوزن (عيار 21): <strong id="calc-eq21">0.000 جم</strong></span>
+                <span class="preview-pill" id="preview-cash-wrap">إجمالي النقدية: <strong id="calc-cash">0 ج.م</strong></span>
+              </div>
+              <button type="submit" id="btn-form-submit" class="btn btn-add">➕ إضافة وترحيل فوري</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📄 شيت سداد اليومي <small style="font-weight:600;color:var(--muted);">(مرتب بالتاريخ من الأحدث للأقدم)</small></div>
+          <input type="text" id="daily-search" style="width:240px;" placeholder="🔍 بحث بالاسم أو البيان..." oninput="renderDailyTable()">
+        </div>
+
+        <div class="crud-bar">
+          <div class="crud-slot-start">
+            <button type="button" class="btn btn-add" onclick="focusNewEntry()">➕ إضافة عملية</button>
+          </div>
+          <div class="crud-slot-center">
+            <button type="button" class="btn btn-edit" onclick="editSelectedTx()">✏️ تعديل المحدد</button>
+          </div>
+          <div class="crud-slot-end">
+            <button type="button" class="btn btn-delete" onclick="deleteSelectedTx()">🗑️ نقل لسلة المحذوفات</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>الاسم</th>
+                <th>المخزن / العيار</th>
+                <th>صافي ع21</th>
+                <th>كسر (ع21)</th>
+                <th>تفصيل (18 / 24 / سبائك)</th>
+                <th>أجور (مكسب)</th>
+                <th>نقدية / قطع</th>
+                <th>الملاحظات</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="daily-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= دفتر العملاء ================= -->
+    <section id="view-ledger" class="view-section hidden">
+      <div class="ledger-layout">
+
+        <aside class="panel">
+          <div class="panel-header">
+            <div class="panel-title">👥 قائمة العملاء</div>
+          </div>
+          <div style="padding:10px;border-bottom:1px solid var(--border);background:#f8fafc;display:flex;flex-direction:column;gap:8px;">
+            <input type="text" id="cust-filter-input" placeholder="🔍 ابحث عن عميل..." oninput="renderCustomerSidebar()">
+            <div class="crud-inline">
+              <button type="button" class="btn btn-add btn-sm" onclick="openCustomerModal('add')">➕ إضافة</button>
+              <button type="button" class="btn btn-edit btn-sm" onclick="openCustomerModal('edit')">✏️ تعديل</button>
+              <button type="button" class="btn btn-delete btn-sm" onclick="deleteActiveCustomer()">🗑️ حذف</button>
+            </div>
+          </div>
+          <div class="cust-list" id="cust-sidebar-list"></div>
+        </aside>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title" id="ledger-cust-title">📒 دفتر حساب العميل</div>
+                <div class="legend-bar" style="margin-top:6px;">
+                  <span class="legend-chip blue"><span class="ink-dot" style="background:var(--ink-blue)"></span> أزرق: سداد / توريد / قطع (له)</span>
+                  <span class="legend-chip red"><span class="ink-dot" style="background:var(--ink-red)"></span> أحمر: مسحوب / أجرة (عليه)</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <label style="font-size:12px;font-weight:800;color:var(--navy-900);">📅 حتى تاريخ:</label>
+                <input type="date" id="ledger-as-of" style="width:150px;" onchange="renderLedgerTable()">
+                <button class="btn btn-ghost btn-sm" onclick="clearLedgerDate()">الكل</button>
+                <button class="btn btn-gold btn-sm" onclick="openReceiptForCurrentCustomer()">🧾 بيان سداد</button>
+                <button class="btn btn-pdf btn-sm" onclick="exportLedgerPDF()">🖨️ طباعة PDF</button>
+              </div>
+            </div>
+
+            <div class="crud-bar">
+              <div class="crud-slot-start">
+                <button type="button" class="btn btn-add btn-sm" onclick="addEntryForActiveCustomer()">➕ إضافة حركة للعميل</button>
+              </div>
+              <div class="crud-slot-center">
+                <button type="button" class="btn btn-edit btn-sm" onclick="editSelectedTx()">✏️ تعديل الحركة</button>
+              </div>
+              <div class="crud-slot-end">
+                <button type="button" class="btn btn-delete btn-sm" onclick="deleteSelectedTx()">🗑️ نقل للسلة</button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:70px;">مللي</th>
+                    <th style="width:80px;">جرام</th>
+                    <th>صنف / تفاصيل الحركة</th>
+                    <th>نقدية (ج.م)</th>
+                    <th style="width:105px;">تاريخ</th>
+                    <th>رصيد الذهب (ع21)</th>
+                    <th>رصيد النقدية</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="kpi-card gold">
+              <span class="kpi-label" id="ledger-sum-gold-lbl">صافي رصيد الذهب (عيار 21)</span>
+              <span class="kpi-value" id="ledger-sum-gold-val">0.000 جم</span>
+              <span class="kpi-sub" id="ledger-sum-gold-sub">—</span>
+            </div>
+            <div class="kpi-card cash">
+              <span class="kpi-label" id="ledger-sum-cash-lbl">صافي رصيد النقدية</span>
+              <span class="kpi-value" id="ledger-sum-cash-val">0 ج.م</span>
+              <span class="kpi-sub" id="ledger-sum-cash-sub">—</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= المخزن ================= -->
+    <section id="view-warehouse" class="view-section hidden">
+      <div class="panel" style="margin-bottom:14px;">
+        <div class="panel-header">
+          <div class="panel-title">🏛️ إدارة المخازن (عيار 21 • عيار 18 • عيار 24 • سبائك • كسر • نقدية)</div>
+          <button type="button" class="btn btn-gold btn-sm" onclick="openOpeningModal()">⚙️ تعديل الرصيد الافتتاحي للمخازن</button>
+        </div>
+        <div class="panel-body">
+
+          <div class="kpi-grid-3">
+            <div class="wh-card wh-new">
+              <div class="wh-card-top">
+                <div class="wh-card-title">✨ إجمالي مخزن الذهب الجديد</div>
+                <span class="wh-badge new">موحّد عيار 21</span>
+              </div>
+              <div class="wh-big-num" id="wh-new-total">0.000 جم</div>
+              <div class="wh-breakdown">
+                <div class="wh-row"><span>إجمالي الافتتاحي (موحّد ع21):</span><strong id="wh-new-open">0.000 جم</strong></div>
+                <div class="wh-row"><span>إجمالي الوارد (أزرق +):</span><strong style="color:#059669;" id="wh-new-in">0.000 جم</strong></div>
+                <div class="wh-row"><span>إجمالي الصادر (أحمر −):</span><strong style="color:#dc2626;" id="wh-new-out">0.000 جم</strong></div>
+                <div class="wh-row"><span>تفصيل بالجرام والمللي:</span><strong id="wh-new-split">0 جم و 000 مللي</strong></div>
+              </div>
+            </div>
+
+            <div class="wh-card wh-kasr">
+              <div class="wh-card-top">
+                <div class="wh-card-title">♻️ مخزن الكسر</div>
+                <span class="wh-badge kasr">كسر موحّد عيار 21</span>
+              </div>
+              <div class="wh-big-num" id="wh-kasr-total">0.000 جم</div>
+              <div class="wh-breakdown">
+                <div class="wh-row"><span>الرصيد الافتتاحي:</span><strong id="wh-kasr-open">0.000 جم</strong></div>
+                <div class="wh-row"><span>كسر وارد (أزرق +):</span><strong style="color:#059669;" id="wh-kasr-in">0.000 جم</strong></div>
+                <div class="wh-row"><span>كسر صادر (أحمر −):</span><strong style="color:#dc2626;" id="wh-kasr-out">0.000 جم</strong></div>
+                <div class="wh-row"><span>تفصيل بالجرام والمللي:</span><strong id="wh-kasr-split">0 جم و 000 مللي</strong></div>
+              </div>
+            </div>
+
+            <div class="wh-card wh-cash">
+              <div class="wh-card-top">
+                <div class="wh-card-title">💵 مخزن النقدية (أجر / نقدية)</div>
+                <span class="wh-badge cash">الخزنة + صافي الأجور</span>
+              </div>
+              <div class="wh-big-num" id="wh-cash-total">0 ج.م</div>
+              <div class="wh-breakdown">
+                <div class="wh-row"><span>رصيد افتتاحي نقدية:</span><strong id="wh-cash-open">0 ج.م</strong></div>
+                <div class="wh-row"><span>صافي حركة النقدية:</span><strong id="wh-cash-flow">0 ج.م</strong></div>
+                <div class="wh-row"><span>إجمالي الأجور (المكسب):</span><strong style="color:#059669;" id="wh-wages-gross">0 ج.م</strong></div>
+                <div class="wh-row"><span>المصروفات المخصومة:</span><strong style="color:#e11d48;" id="wh-wages-exp">0 ج.م</strong></div>
+                <div class="wh-row" style="padding-top:4px;border-top:1px solid #e2e8f0;">
+                  <span style="font-weight:800;color:var(--navy-900);">صافي الأجور النهائي:</span>
+                  <strong style="color:var(--navy-900);font-size:14px;" id="wh-wages-net">0 ج.م</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+            <div style="font-size:14px;font-weight:800;color:var(--navy-900);margin-bottom:2px;">
+              ⚖️ تفصيل أرصدة مخزن الذهب الجديد حسب العيار والسبائك (الوزن الفعلي لكل عيار)
+            </div>
+            <div class="karat-subgrid">
+
+              <div class="karat-box kb-21">
+                <div class="karat-box-head">
+                  <span class="karat-box-title">🥇 ذهب عيار 21</span>
+                  <span class="wh-badge new">عيار 21</span>
+                </div>
+                <div class="karat-box-val" id="wh-k21-total">0.000 جم</div>
+                <div class="karat-box-meta">
+                  <div><span>افتتاحي:</span><strong id="wh-k21-open">0.000 جم</strong></div>
+                  <div><span>وارد (+):</span><strong style="color:#059669;" id="wh-k21-in">+0.000 جم</strong></div>
+                  <div><span>صادر (−):</span><strong style="color:#dc2626;" id="wh-k21-out">-0.000 جم</strong></div>
+                </div>
+              </div>
+
+              <div class="karat-box kb-18">
+                <div class="karat-box-head">
+                  <span class="karat-box-title">💎 ذهب عيار 18</span>
+                  <span class="wh-badge k18">عيار 18</span>
+                </div>
+                <div class="karat-box-val" id="wh-k18-total">0.000 جم</div>
+                <div class="karat-box-meta">
+                  <div><span>افتتاحي:</span><strong id="wh-k18-open">0.000 جم</strong></div>
+                  <div><span>وارد (+):</span><strong style="color:#059669;" id="wh-k18-in">+0.000 جم</strong></div>
+                  <div><span>صادر (−):</span><strong style="color:#dc2626;" id="wh-k18-out">-0.000 جم</strong></div>
+                  <div><span>مكافئ ع21:</span><strong id="wh-k18-eq21">0.000 جم</strong></div>
+                </div>
+              </div>
+
+              <div class="karat-box kb-24">
+                <div class="karat-box-head">
+                  <span class="karat-box-title">👑 ذهب عيار 24</span>
+                  <span class="wh-badge k24">عيار 24</span>
+                </div>
+                <div class="karat-box-val" id="wh-k24-total">0.000 جم</div>
+                <div class="karat-box-meta">
+                  <div><span>افتتاحي:</span><strong id="wh-k24-open">0.000 جم</strong></div>
+                  <div><span>وارد (+):</span><strong style="color:#059669;" id="wh-k24-in">+0.000 جم</strong></div>
+                  <div><span>صادر (−):</span><strong style="color:#dc2626;" id="wh-k24-out">-0.000 جم</strong></div>
+                  <div><span>مكافئ ع21:</span><strong id="wh-k24-eq21">0.000 جم</strong></div>
+                </div>
+              </div>
+
+              <div class="karat-box kb-bullion">
+                <div class="karat-box-head">
+                  <span class="karat-box-title">🪙 السبائك / تحليل</span>
+                  <span class="wh-badge bullion">سبائك</span>
+                </div>
+                <div class="karat-box-val" id="wh-bul-total">0.000 جم</div>
+                <div class="karat-box-meta">
+                  <div><span>افتتاحي:</span><strong id="wh-bul-open">0.000 جم</strong></div>
+                  <div><span>وارد (+):</span><strong style="color:#059669;" id="wh-bul-in">+0.000 جم</strong></div>
+                  <div><span>صادر (−):</span><strong style="color:#dc2626;" id="wh-bul-out">-0.000 جم</strong></div>
+                  <div><span>مكافئ ع21:</span><strong id="wh-bul-eq21">0.000 جم</strong></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📊 سجل حركات المخازن <small style="font-weight:600;color:var(--muted);">(مرتب بالتاريخ من الأحدث للأقدم)</small></div>
+          <div class="filter-chips">
+            <button type="button" class="chip active" data-wh="all" onclick="setWarehouseFilter('all', this)">الكل</button>
+            <button type="button" class="chip" data-wh="new" onclick="setWarehouseFilter('new', this)">✨ الجديد (الكل)</button>
+            <button type="button" class="chip" data-wh="new21" onclick="setWarehouseFilter('new21', this)">عيار 21</button>
+            <button type="button" class="chip" data-wh="new18" onclick="setWarehouseFilter('new18', this)">عيار 18</button>
+            <button type="button" class="chip" data-wh="new24" onclick="setWarehouseFilter('new24', this)">عيار 24</button>
+            <button type="button" class="chip" data-wh="bullion" onclick="setWarehouseFilter('bullion', this)">🪙 سبائك</button>
+            <button type="button" class="chip" data-wh="kasr" onclick="setWarehouseFilter('kasr', this)">♻️ كسر</button>
+            <button type="button" class="chip" data-wh="cash" onclick="setWarehouseFilter('cash', this)">💵 نقدية</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>المخزن / العيار</th>
+                <th>نوع الحركة</th>
+                <th>الطرف / البيان</th>
+                <th>الوزن الفعلي (بالعيار)</th>
+                <th>التأثير الموحّد (ع21)</th>
+                <th>التأثير على النقدية / الأجور</th>
+              </tr>
+            </thead>
+            <tbody id="wh-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= المصروفات ================= -->
+    <section id="view-expenses" class="view-section hidden">
+
+      <div class="kpi-grid-3" style="margin-bottom:14px;">
+        <div class="kpi-card green">
+          <span class="kpi-label">إجمالي الأجور (المكسب قبل المصروفات)</span>
+          <span class="kpi-value" id="exp-kpi-gross-wages">0 ج.م</span>
+          <span class="kpi-sub">مجموع الأجور والمصنعيات من شيت السداد</span>
+        </div>
+        <div class="kpi-card expense-card">
+          <span class="kpi-label" style="color:#be123c;">💸 إجمالي المصروفات (مخصومة من الأجور)</span>
+          <span class="kpi-value" style="color:#be123c;" id="exp-kpi-total">0 ج.م</span>
+          <span class="kpi-sub" id="exp-kpi-count">عدد بنود المصروفات: 0</span>
+        </div>
+        <div class="kpi-card gold">
+          <span class="kpi-label">✨ صافي الأجور النهائي (المكسب الصافي)</span>
+          <span class="kpi-value" id="exp-kpi-net-wages">0 ج.م</span>
+          <span class="kpi-sub">إجمالي الأجور − إجمالي المصروفات</span>
+        </div>
+      </div>
+
+      <div class="panel expense-panel" style="margin-bottom:16px;" id="exp-form-panel">
+        <div class="panel-header">
+          <div class="panel-title" style="color:#9f1239;" id="exp-form-heading">💸 تسجيل مصروف جديد (يُخصم تلقائياً من إجمالي الأجور)</div>
+          <span class="wh-badge exp">قسم المصروفات المميز</span>
+        </div>
+        <div class="panel-body">
+          <div id="exp-edit-banner" class="edit-mode-banner hidden">
+            <span id="exp-edit-banner-text">✏️ جاري تعديل المصروف المحدد</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="cancelEditExpense()">إلغاء التعديل</button>
+          </div>
+
+          <form id="expense-form" onsubmit="saveExpense(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label>التاريخ</label>
+                <input type="date" id="e-date" required>
+              </div>
+              <div class="field">
+                <label>قيمة المصروف (ج.م)</label>
+                <input type="number" step="1" min="1" id="e-amount" placeholder="مثلاً: 1500" required>
+              </div>
+              <div class="field" style="grid-column: span 2;">
+                <label>ملاحظة (نوع المصروف وتفاصيله)</label>
+                <input type="text" id="e-note" placeholder="اكتب نوع المصروف مثل: كهرباء، إيجار، مرتبات، ضيافة، مشاوير..." required>
+                <div class="exp-quick-tags">
+                  <button type="button" class="exp-tag-btn" onclick="fillExpenseNote('إيجار المحل')">إيجار المحل</button>
+                  <button type="button" class="exp-tag-btn" onclick="fillExpenseNote('كهرباء ومرافق')">كهرباء ومرافق</button>
+                  <button type="button" class="exp-tag-btn" onclick="fillExpenseNote('رواتب وعمالة')">رواتب وعمالة</button>
+                  <button type="button" class="exp-tag-btn" onclick="fillExpenseNote('ضيافة ومشروبات')">ضيافة ومشروبات</button>
+                  <button type="button" class="exp-tag-btn" onclick="fillExpenseNote('انتقالات ومشاوير')">انتقالات ومشاوير</button>
+                  <button type="button" class="exp-tag-btn" onclick="fillExpenseNote('صيانة ومستلزمات')">صيانة ومستلزمات</button>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+              <button type="submit" id="btn-exp-submit" class="btn btn-add">➕ إضافة المصروف وخصمه من الأجور</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel expense-panel">
+        <div class="panel-header">
+          <div class="panel-title" style="color:#9f1239;">📑 سجل المصروفات <small style="font-weight:600;color:var(--muted);">(مرتب بالتاريخ من الأحدث للأقدم)</small></div>
+          <input type="text" id="exp-search" style="width:240px;" placeholder="🔍 بحث في نوع المصروف..." oninput="renderExpensesTable()">
+        </div>
+
+        <div class="crud-bar">
+          <div class="crud-slot-start">
+            <button type="button" class="btn btn-add" onclick="focusNewExpense()">➕ إضافة مصروف</button>
+          </div>
+          <div class="crud-slot-center">
+            <button type="button" class="btn btn-edit" onclick="editSelectedExpense()">✏️ تعديل المحدد</button>
+          </div>
+          <div class="crud-slot-end">
+            <button type="button" class="btn btn-delete" onclick="deleteSelectedExpense()">🗑️ نقل لسلة المحذوفات</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:120px;">التاريخ</th>
+                <th>ملاحظة / نوع المصروف</th>
+                <th style="width:160px;">قيمة المصروف (ج.م)</th>
+                <th style="width:180px;">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="exp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= بيان سداد ================= -->
+    <section id="view-receipt" class="view-section hidden">
+      <div class="receipt-layout">
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">⚙️ تجهيز بيان سداد</div>
+          </div>
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:11px;">
+            <div class="field">
+              <label>اسم العميل</label>
+              <input type="text" id="rc-name" list="customers-datalist" placeholder="اختر أو اكتب اسم العميل..." oninput="renderReceiptPaper()">
+            </div>
+            <div class="field">
+              <label>التاريخ</label>
+              <input type="date" id="rc-date" oninput="renderReceiptPaper()">
+            </div>
+            <div class="field">
+              <label>السطر الأول (الوزن جم × السعر)</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <input type="number" step="0.01" id="rc-w1" placeholder="الوزن" oninput="renderReceiptPaper()">
+                <input type="number" step="1" id="rc-p1" placeholder="السعر" oninput="renderReceiptPaper()">
+              </div>
+            </div>
+            <div class="field">
+              <label>السطر الثاني (الوزن جم × السعر - اختياري)</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <input type="number" step="0.01" id="rc-w2" placeholder="الوزن" oninput="renderReceiptPaper()">
+                <input type="number" step="1" id="rc-p2" placeholder="السعر" oninput="renderReceiptPaper()">
+              </div>
+            </div>
+            <div class="field">
+              <label>أجرة / مصنعية (ج.م)</label>
+              <input type="number" step="1" id="rc-fees" placeholder="0" oninput="renderReceiptPaper()">
+            </div>
+            <div class="field">
+              <label>حالة السداد / التحويل البنكي</label>
+              <input type="text" id="rc-bank" placeholder="مثلاً: وصلت خزنة — تحويل بنكي" oninput="renderReceiptPaper()">
+            </div>
+            <div class="field">
+              <label>ملاحظات إضافية</label>
+              <input type="text" id="rc-extra" placeholder="أي تفاصيل إضافية على الإيصال..." oninput="renderReceiptPaper()">
+            </div>
+            <div style="display:flex;gap:8px;margin-top:6px;">
+              <button class="btn btn-add" style="flex:1;" onclick="copyReceiptWhatsApp()">📲 نسخ لواتساب</button>
+              <button class="btn btn-pdf" style="flex:1;" onclick="exportReceiptPDF()">🖨️ طباعة PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="receipt-paper" id="receipt-paper">
+            <div class="receipt-top">
+              <div>
+                <div class="receipt-brand-mini">Kiro • Besho • Bob</div>
+                <div class="receipt-title">بيان سداد</div>
+              </div>
+              <div class="receipt-transfer-badge" id="rp-bank-badge">تسوية خزنة</div>
+            </div>
+
+            <div class="receipt-meta-row">
+              <div>الاسم / <span id="rp-name" style="color:var(--ink-blue);font-size:18px;">—</span></div>
+              <div>التاريخ: <span id="rp-date" class="num">—</span></div>
+            </div>
+
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th>الوزن (جرام)</th>
+                  <th>السعر</th>
+                  <th>النقدية (ج.م)</th>
+                </tr>
+              </thead>
+              <tbody id="rp-tbody"></tbody>
+            </table>
+
+            <div class="receipt-total-box">
+              <span>الإجمالي النهائي</span>
+              <span class="num" id="rp-grand-total">0 ج.م</span>
+            </div>
+
+            <div class="receipt-notes" id="rp-extra-box">—</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= سلة المحذوفات ================= -->
+    <section id="view-trash" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">🗑️ سلة المحذوفات الذكية <small style="font-weight:600;color:var(--muted);">(استرجاع أي عملية أو مصروف أو عميل لمكانه الأصلي فوراً)</small></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="trash-search" style="width:220px;" placeholder="🔍 بحث في المحذوفات..." oninput="renderTrashView()">
+            <button type="button" class="btn btn-delete btn-sm" onclick="emptyTrashAll()">🔥 إفراغ السلة نهائياً</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:120px;">تاريخ الحذف</th>
+                <th style="width:130px;">النوع</th>
+                <th style="width:110px;">تاريخ السجل</th>
+                <th>الطرف / البيان</th>
+                <th>القيمة / الوزن</th>
+                <th style="width:220px;">استرجاع أو حذف نهائي</th>
+              </tr>
+            </thead>
+            <tbody id="trash-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- مودال إضافة/تعديل عميل -->
+  <div class="modal-backdrop" id="modal-customer" onclick="if(event.target===this) closeCustomerModal()">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 id="mc-modal-title">إضافة عميل جديد</h3>
+        <button class="modal-close" onclick="closeCustomerModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>اسم العميل</label>
+          <input type="text" id="mc-cust-name" placeholder="اكتب اسم العميل...">
+        </div>
+        <div class="field">
+          <label>رقم الهاتف (اختياري)</label>
+          <input type="text" id="mc-cust-phone" placeholder="01xxxxxxxxx">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeCustomerModal()">إلغاء</button>
+        <button id="mc-save-btn" class="btn btn-add" onclick="saveCustomerModal()">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال الرصيد الافتتاحي للمخازن -->
+  <div class="modal-backdrop" id="modal-opening" onclick="if(event.target===this) closeOpeningModal()">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <h3>⚙️ الرصيد الافتتاحي للمخازن والعيارات</h3>
+        <button class="modal-close" onclick="closeOpeningModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label>🥇 افتتاحي عيار 21 (جرام)</label>
+            <input type="number" step="0.001" id="op-new21" placeholder="0.000">
+          </div>
+          <div class="field">
+            <label>💎 افتتاحي عيار 18 (جرام)</label>
+            <input type="number" step="0.001" id="op-new18" placeholder="0.000">
+          </div>
+          <div class="field">
+            <label>👑 افتتاحي عيار 24 (جرام)</label>
+            <input type="number" step="0.001" id="op-new24" placeholder="0.000">
+          </div>
+          <div class="field">
+            <label>🪙 افتتاحي السبائك (جرام)</label>
+            <input type="number" step="0.001" id="op-new-bullion" placeholder="0.000">
+          </div>
+        </div>
+        <div class="field">
+          <label>♻️ رصيد افتتاحي — مخزن الكسر (جرام ع21)</label>
+          <input type="number" step="0.001" id="op-kasr" placeholder="0.000">
+        </div>
+        <div class="field">
+          <label>💵 رصيد افتتاحي — مخزن النقدية (ج.م)</label>
+          <input type="number" step="1" id="op-cash" placeholder="0">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeOpeningModal()">إلغاء</button>
+        <button class="btn btn-add" onclick="saveOpeningBalances()">💾 حفظ الأرصدة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال حاسبة العيارات -->
+  <div class="modal-backdrop" id="modal-calc" onclick="if(event.target===this) closeCalcModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🧮 حاسبة تحويل العيارات إلى عيار 21</h3>
+        <button class="modal-close" onclick="closeCalcModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>الوزن الأصلي (جرام)</label>
+          <input type="number" step="0.001" id="mc-weight" value="50" oninput="runQuickCalc()">
+        </div>
+        <div class="field">
+          <label>العيار أو رقم التحليل (875 = ع21 | 750 = ع18 | 1000 = ع24 | 999.9 = سبائك)</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="number" step="0.1" id="mc-assay" value="999.9" style="flex:1;min-width:110px;" oninput="runQuickCalc()">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setQuickAssay(750)">ع18</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setQuickAssay(875)">ع21</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setQuickAssay(1000)">ع24</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setQuickAssay(999.9)">سبائك 999.9</button>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div style="font-size:12px;color:#64748b;margin-bottom:4px;">الوزن المكافئ على عيار 21 (الوزن × التحليل ÷ 875)</div>
+          <div class="big" id="mc-out">57.137 جم</div>
+          <div style="font-size:13px;color:var(--navy-800);margin-top:4px;font-weight:700;" id="mc-split">57 جرام و 137 مللي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال النسخ الاحتياطي المحمي -->
+  <div class="modal-backdrop" id="modal-backup" onclick="if(event.target===this) closeBackupModal()">
+    <div class="modal" style="max-width:540px;">
+      <div class="modal-header">
+        <h3>🛡️ مركز النسخ الاحتياطي المحمي (RuknSoft Vault)</h3>
+        <button class="modal-close" onclick="closeBackupModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="backup-box">
+          <div style="font-size:13.5px;font-weight:800;color:var(--navy-900);">✅ التخزين التلقائي المحمي على الهارد ديسك</div>
+          <p style="font-size:12px;color:#475569;line-height:1.6;">
+            بياناتك محفوظة في قاعدة بيانات مستقلة على الويندوز ولا تتأثر أبداً بمسح بيانات المتصفح، ويتم أخذ نسخة احتياطية تلقائية مع كل عملية.
+          </p>
+          <div class="backup-path" id="bk-storage-path">جاري التحقق من المسار...</div>
+          <div style="font-size:12px;font-weight:700;color:#059669;" id="bk-auto-count">—</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+          <button type="button" class="btn btn-add" onclick="exportManualBackup()">💾 تصدير نسخة احتياطية</button>
+          <button type="button" class="btn btn-edit" onclick="importManualBackup()">📥 استعادة نسخة من ملف</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeBackupModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="corp-footer">
+    <div class="corp-footer-inner">
+      <div class="corp-copy">
+        <span class="corp-brand-pill">RuknSoft</span>
+        <span class="corp-author">Copyright (c) 2026 RuknSoft. Owned by The A.K. Engineering Duo. All rights reserved.</span>
+      </div>
+      <div class="corp-license">
+        <span class="dot-live"></span>
+        <span>User: <strong>ruknsoft</strong></span>
+        <span>•</span>
+        <span>Owned by: <strong>The A.K. Engineering Duo</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const AUTH_USER = "ruknsoft";
+    const AUTH_PASS = "3570";
+    const FALLBACK_STORAGE_KEY = "kbb_enterprise_store_v4";
+
+    let customers = [];
+    let transactions = [];
+    let expenses = [];
+    let trashBin = [];
+    let openingBalances = {
+      new21: 0,
+      new18: 0,
+      new24: 0,
+      newBullion: 0,
+      kasrGold: 0,
+      cash: 0
+    };
+    let nextTxId = 1;
+    let nextExpId = 1;
+    let nextTrashId = 1;
+
+    let formInk = "blue";
+    let activeCustomer = "";
+    let selectedTxId = null;
+    let editingTxId = null;
+    let selectedExpId = null;
+    let editingExpId = null;
+    let customerModalMode = "add";
+    let whFilter = "all";
+
+    /* ================= نظام الدخول والقفل ================= */
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const userVal = document.getElementById("login-username").value.trim();
+      const passVal = document.getElementById("login-password").value.trim();
+      const errBox = document.getElementById("login-error");
+
+      if (userVal === AUTH_USER && passVal === AUTH_PASS) {
+        errBox.style.display = "none";
+        document.getElementById("login-password").value = "";
+        document.getElementById("login-gate").classList.add("unlocked");
+        showToast("أهلاً بك يا ruknsoft — تم فتح النظام بنجاح", "success");
+      } else {
+        errBox.style.display = "block";
+        document.getElementById("login-password").value = "";
+        document.getElementById("login-password").focus();
+      }
+    }
+
+    function lockApplication() {
+      document.getElementById("login-password").value = "";
+      document.getElementById("login-error").style.display = "none";
+      document.getElementById("login-gate").classList.remove("unlocked");
+      setTimeout(() => document.getElementById("login-password").focus(), 50);
+    }
+
+    /* ================= التخزين المحمي والنسخ الاحتياطي ================= */
+    function buildStatePayload() {
+      return {
+        customers,
+        transactions,
+        expenses,
+        trashBin,
+        openingBalances,
+        nextTxId,
+        nextExpId,
+        nextTrashId,
+        inkMapVersion: 2,
+        schemaVersion: 5
+      };
+    }
+
+    function applyLoadedState(parsed) {
+      if (!parsed || typeof parsed !== "object") return;
+      if (Array.isArray(parsed.customers)) customers = parsed.customers;
+      if (Array.isArray(parsed.transactions)) {
+        transactions = parsed.transactions;
+        if (parsed.inkMapVersion !== 2) {
+          transactions.forEach(tx => {
+            tx.ink = tx.ink === "red" ? "blue" : "red";
+          });
+        }
+      }
+      if (Array.isArray(parsed.expenses)) expenses = parsed.expenses;
+      if (Array.isArray(parsed.trashBin)) trashBin = parsed.trashBin;
+      if (parsed.openingBalances) {
+        const ob = parsed.openingBalances;
+        openingBalances = {
+          new21: Number(ob.new21 !== undefined ? ob.new21 : (ob.newGold || 0)),
+          new18: Number(ob.new18 || 0),
+          new24: Number(ob.new24 || 0),
+          newBullion: Number(ob.newBullion || 0),
+          kasrGold: Number(ob.kasrGold || 0),
+          cash: Number(ob.cash || 0)
+        };
+      }
+      if (parsed.nextTxId) nextTxId = parsed.nextTxId;
+      if (parsed.nextExpId) nextExpId = parsed.nextExpId;
+      if (parsed.nextTrashId) nextTrashId = parsed.nextTrashId;
+      if (customers.length && !activeCustomer) activeCustomer = customers[0].name;
+    }
+
+    async function saveState() {
+      const payload = buildStatePayload();
+      try {
+        localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+
+      if (window.RuknVault && typeof window.RuknVault.saveDB === "function") {
+        await window.RuknVault.saveDB(payload);
+      }
+    }
+
+    async function loadState() {
+      let loadedFromVault = false;
+      if (window.RuknVault && typeof window.RuknVault.loadDB === "function") {
+        const vaultData = await window.RuknVault.loadDB();
+        if (vaultData) {
+          applyLoadedState(vaultData);
+          loadedFromVault = true;
+        }
+      }
+
+      if (!loadedFromVault) {
+        try {
+          const raw = localStorage.getItem(FALLBACK_STORAGE_KEY);
+          if (raw) {
+            applyLoadedState(JSON.parse(raw));
+            await saveState(); // ترحيل تلقائي لقاعدة البيانات المحمية
+          }
+        } catch (_) {}
+      }
+    }
+
+    async function openBackupModal() {
+      document.getElementById("modal-backup").classList.add("open");
+      const pathEl = document.getElementById("bk-storage-path");
+      const countEl = document.getElementById("bk-auto-count");
+
+      if (window.RuknVault && typeof window.RuknVault.getBackupInfo === "function") {
+        const info = await window.RuknVault.getBackupInfo();
+        pathEl.textContent = info.dbFilePath;
+        countEl.textContent = `عدد النسخ الاحتياطية التلقائية المحفوظة: ${info.count} نسخة محمية`;
+      } else {
+        pathEl.textContent = "وضع المتصفح (استخدم تصدير نسخة احتياطية لحفظ ملف على جهازك)";
+        countEl.textContent = "يفضل تشغيل التطبيق كبرنامج ديسكتوب لتفعيل الحفظ التلقائي على الهارد";
+      }
+    }
+
+    function closeBackupModal() {
+      document.getElementById("modal-backup").classList.remove("open");
+    }
+
+    async function exportManualBackup() {
+      const payload = buildStatePayload();
+      if (window.RuknVault && typeof window.RuknVault.exportBackup === "function") {
+        const res = await window.RuknVault.exportBackup(payload);
+        if (res.ok) showToast("تم حفظ النسخة الاحتياطية بنجاح", "success");
+        else if (!res.canceled) showToast("حدث خطأ أثناء التصدير: " + res.error, "error");
+        return;
+      }
+
+      // بديل المتصفح
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `RuknSoft_Backup_${todayISO()}.rkb`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تنزيل ملف النسخة الاحتياطية", "success");
+    }
+
+    async function importManualBackup() {
+      if (!confirm("استعادة نسخة احتياطية ستستبدل البيانات الحالية ببيانات الملف المختار. هل تريد المتابعة؟")) return;
+
+      if (window.RuknVault && typeof window.RuknVault.importBackup === "function") {
+        const res = await window.RuknVault.importBackup();
+        if (res.ok && res.data) {
+          applyLoadedState(res.data);
+          renderAll();
+          closeBackupModal();
+          showToast("تمت استعادة النسخة الاحتياطية بنجاح", "success");
+        } else if (!res.canceled) {
+          showToast("فشل استعادة النسخة: " + res.error, "error");
+        }
+        return;
+      }
+
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = ".rkb,.json";
+      inp.onchange = () => {
+        const file = inp.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            applyLoadedState(parsed);
+            await saveState();
+            renderAll();
+            closeBackupModal();
+            showToast("تمت استعادة النسخة الاحتياطية بنجاح", "success");
+          } catch (_) {
+            showToast("ملف النسخة الاحتياطية غير صالح", "error");
+          }
+        };
+        reader.readAsText(file);
+      };
+      inp.click();
+    }
+
+    /* ================= أدوات مساعدة والتاريخ ================= */
+    function normalizeDateKey(d) {
+      const s = String(d || "").trim();
+      if (!s) return "0000-00-00";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const parts = s.replace(/\//g, "-").split("-");
+      if (parts.length === 3) {
+        if (parts[0].length === 4) {
+          return `${parts[0]}-${parts[1].padStart(2, "0")}-${parts[2].padStart(2, "0")}`;
+        }
+        if (parts[2].length === 4) {
+          return `${parts[2]}-${parts[1].padStart(2, "0")}-${parts[0].padStart(2, "0")}`;
+        }
+      }
+      return s;
+    }
+
+    function compareNewestFirst(a, b) {
+      const da = normalizeDateKey(a.date);
+      const db = normalizeDateKey(b.date);
+      if (db !== da) return db.localeCompare(da);
+      return Number(b.id || 0) - Number(a.id || 0);
+    }
+
+    function compareOldestFirst(a, b) {
+      return -compareNewestFirst(a, b);
+    }
+
+    function ensureCustomerExists(name, phone = "") {
+      const clean = (name || "").trim();
+      if (!clean) return;
+      if (!customers.some(c => c.name === clean)) {
+        customers.unshift({ name: clean, phone: phone.trim() });
+      }
+    }
+
+    function fmtNum(n, dec = 0) {
+      return Number(n || 0).toLocaleString("en-US", {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function fmtDateDisplay(iso) {
+      if (!iso) return "—";
+      const norm = normalizeDateKey(iso);
+      const parts = norm.split("-");
+      if (parts.length !== 3 || norm === "0000-00-00") return iso;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getWarehouseKey(type) {
+      if (type === "kasr") return "kasr";
+      if (type === "wage" || type === "cash") return "cash";
+      return "new";
+    }
+
+    function getSubWarehouseKey(type) {
+      if (type === "kasr") return "kasr";
+      if (type === "wage" || type === "cash") return "cash";
+      if (type === "k18") return "new18";
+      if (type === "k24") return "new24";
+      if (type === "bullion") return "bullion";
+      return "new21";
+    }
+
+    function getWarehouseBadgeHtml(subKey) {
+      if (subKey === "new18") return `<span class="wh-badge k18">💎 عيار 18</span>`;
+      if (subKey === "new24") return `<span class="wh-badge k24">👑 عيار 24</span>`;
+      if (subKey === "bullion") return `<span class="wh-badge bullion">🪙 سبائك</span>`;
+      if (subKey === "kasr") return `<span class="wh-badge kasr">♻️ مخزن كسر</span>`;
+      if (subKey === "cash") return `<span class="wh-badge cash">💵 مخزن نقدية</span>`;
+      if (subKey === "exp") return `<span class="wh-badge exp">💸 مصروفات</span>`;
+      return `<span class="wh-badge new">🥇 عيار 21</span>`;
+    }
+
+    function calcTxGold21(tx) {
+      let g = Number(tx.c21 || 0);
+      if (tx.c18) g += (Number(tx.c18) * 750) / 875;
+      if (tx.c24) g += (Number(tx.c24) * 24) / 21;
+      if (tx.assayWeight && tx.assay) g += (Number(tx.assayWeight) * Number(tx.assay)) / 875;
+      if (tx.kasrWeight) g += (Number(tx.kasrWeight) * Number(tx.assay || 875)) / 875;
+      if (tx.cutWeight) g += Number(tx.cutWeight);
+      return Math.round(g * 1000) / 1000;
+    }
+
+    function getTxPhysicalWeight(tx) {
+      if (tx.type === "k18") return { w: Number(tx.c18 || 0), label: "ع18" };
+      if (tx.type === "k24") return { w: Number(tx.c24 || 0), label: "ع24" };
+      if (tx.type === "bullion") return { w: Number(tx.assayWeight || 0), label: `سبائك (${tx.assay || 999.9})` };
+      if (tx.type === "kasr") return { w: Number(tx.kasrWeight || 0), label: tx.assay && tx.assay !== 875 ? `كسر (${tx.assay})` : "كسر ع21" };
+      if (tx.type === "cut") return { w: Number(tx.cutWeight || 0), label: "ع21 (قطع)" };
+      if (tx.type === "k21" || tx.type === "transfer") return { w: Number(tx.c21 || 0), label: "ع21" };
+      return { w: 0, label: "" };
+    }
+
+    function splitGramsMilli(weight) {
+      const absW = Math.abs(Number(weight || 0));
+      const grams = Math.floor(absW + 0.00001);
+      const milli = Math.round((absW - grams) * 1000);
+      if (milli === 1000) return { g: grams + 1, m: "000" };
+      return { g: grams, m: String(milli).padStart(3, "0") };
+    }
+
+    function r3(v) {
+      return Math.round(Number(v || 0) * 1000) / 1000;
+    }
+
+    function getTotalsSnapshot() {
+      let grossWages = 0;
+      let totalExpenses = 0;
+
+      let newInEq21 = 0, newOutEq21 = 0;
+      let k21In = 0, k21Out = 0;
+      let k18In = 0, k18Out = 0;
+      let k24In = 0, k24Out = 0;
+      let bulIn = 0, bulOut = 0;
+      let bulInEq21 = 0, bulOutEq21 = 0;
+
+      let kasrIn = 0, kasrOut = 0;
+      let cashFlow = 0;
+
+      for (const tx of transactions) {
+        const g21 = calcTxGold21(tx);
+        const wh = getWarehouseKey(tx.type);
+        const sub = getSubWarehouseKey(tx.type);
+        const isIn = tx.ink === "blue";
+        grossWages += Number(tx.fees || 0);
+
+        if (wh === "new" && g21 > 0) {
+          if (isIn) newInEq21 += g21;
+          else newOutEq21 += g21;
+
+          if (sub === "new21") {
+            const w21 = Number(tx.c21 || 0) + Number(tx.cutWeight || 0);
+            if (isIn) k21In += w21; else k21Out += w21;
+          } else if (sub === "new18") {
+            const w18 = Number(tx.c18 || 0);
+            if (isIn) k18In += w18; else k18Out += w18;
+          } else if (sub === "new24") {
+            const w24 = Number(tx.c24 || 0);
+            if (isIn) k24In += w24; else k24Out += w24;
+          } else if (sub === "bullion") {
+            const wb = Number(tx.assayWeight || 0);
+            if (isIn) { bulIn += wb; bulInEq21 += g21; }
+            else { bulOut += wb; bulOutEq21 += g21; }
+          }
+        } else if (wh === "kasr" && g21 > 0) {
+          if (isIn) kasrIn += g21;
+          else kasrOut += g21;
+        }
+
+        if (tx.type === "cash") {
+          cashFlow += (isIn ? 1 : -1) * Number(tx.cash || 0);
+        } else if (tx.type === "cut") {
+          const cutVal = Math.round(Number(tx.cutWeight || 0) * Number(tx.cutPrice || 0));
+          cashFlow += (isIn ? 1 : -1) * cutVal;
+        }
+      }
+
+      for (const ex of expenses) {
+        totalExpenses += Number(ex.amount || 0);
+      }
+
+      const open21 = Number(openingBalances.new21 || 0);
+      const open18 = Number(openingBalances.new18 || 0);
+      const open24 = Number(openingBalances.new24 || 0);
+      const openBul = Number(openingBalances.newBullion || 0);
+      const openNewEq21 = r3(
+        open21 +
+        (open18 * 750) / 875 +
+        (open24 * 24) / 21 +
+        (openBul * 999.9) / 875
+      );
+
+      const k21Total = r3(open21 + k21In - k21Out);
+      const k18Total = r3(open18 + k18In - k18Out);
+      const k24Total = r3(open24 + k24In - k24Out);
+      const bulTotal = r3(openBul + bulIn - bulOut);
+      const bulEq21Total = r3((openBul * 999.9) / 875 + bulInEq21 - bulOutEq21);
+
+      const netWages = Math.round(grossWages - totalExpenses);
+      const newTotal = r3(openNewEq21 + newInEq21 - newOutEq21);
+      const kasrTotal = r3(Number(openingBalances.kasrGold || 0) + kasrIn - kasrOut);
+      const cashTotal = Math.round(Number(openingBalances.cash || 0) + cashFlow + netWages);
+
+      return {
+        grossWages: Math.round(grossWages),
+        totalExpenses: Math.round(totalExpenses),
+        netWages,
+        openNewEq21,
+        newIn: r3(newInEq21),
+        newOut: r3(newOutEq21),
+        newTotal,
+        k21: { open: r3(open21), inW: r3(k21In), outW: r3(k21Out), total: k21Total },
+        k18: { open: r3(open18), inW: r3(k18In), outW: r3(k18Out), total: k18Total, eq21: r3((k18Total * 750) / 875) },
+        k24: { open: r3(open24), inW: r3(k24In), outW: r3(k24Out), total: k24Total, eq21: r3((k24Total * 24) / 21) },
+        bullion: { open: r3(openBul), inW: r3(bulIn), outW: r3(bulOut), total: bulTotal, eq21: bulEq21Total },
+        kasrIn: r3(kasrIn),
+        kasrOut: r3(kasrOut),
+        kasrTotal,
+        cashFlow: Math.round(cashFlow),
+        cashTotal
+      };
+    }
+
+    function getCustomerSummaries() {
+      const map = new Map();
+      for (const c of customers) {
+        map.set(c.name, { name: c.name, phone: c.phone || "", gold: 0, cash: 0, count: 0, lastDate: "0000-00-00", lastId: 0 });
+      }
+      for (const tx of transactions) {
+        if (!map.has(tx.customer)) {
+          map.set(tx.customer, { name: tx.customer, phone: "", gold: 0, cash: 0, count: 0, lastDate: "0000-00-00", lastId: 0 });
+        }
+        const entry = map.get(tx.customer);
+        const sign = tx.ink === "red" ? 1 : -1;
+        entry.gold = r3(entry.gold + sign * calcTxGold21(tx));
+        entry.cash = Math.round(entry.cash + sign * Number(tx.cash || 0));
+        entry.count += 1;
+        const dKey = normalizeDateKey(tx.date);
+        if (dKey > entry.lastDate || (dKey === entry.lastDate && Number(tx.id) > entry.lastId)) {
+          entry.lastDate = dKey;
+          entry.lastId = Number(tx.id);
+        }
+      }
+      return Array.from(map.values()).sort((a, b) => {
+        if (b.lastDate !== a.lastDate) return b.lastDate.localeCompare(a.lastDate);
+        if (b.lastId !== a.lastId) return b.lastId - a.lastId;
+        return a.name.localeCompare(b.name, "ar");
+      });
+    }
+
+    function showToast(msg, type = "success") {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "toast show " + type;
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function renderAll() {
+      refreshCustomerDatalist();
+      renderDailyTable();
+      renderCustomerSidebar();
+      renderLedgerTable();
+      renderWarehouseView();
+      renderExpensesTable();
+      renderReceiptPaper();
+      renderTrashView();
+    }
+
+    function switchView(view) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.add("hidden"));
+      document.getElementById("view-" + view).classList.remove("hidden");
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+
+      if (view === "daily") renderDailyTable();
+      if (view === "ledger") { renderCustomerSidebar(); renderLedgerTable(); }
+      if (view === "warehouse") renderWarehouseView();
+      if (view === "expenses") renderExpensesTable();
+      if (view === "receipt") renderReceiptPaper();
+      if (view === "trash") renderTrashView();
+    }
+
+    function setFormInk(ink) {
+      formInk = ink;
+      document.getElementById("ink-red-btn").className = "ink-btn " + (ink === "red" ? "active-red" : "");
+      document.getElementById("ink-blue-btn").className = "ink-btn " + (ink === "blue" ? "active-blue" : "");
+    }
+
+    function onMoveTypeChange(isUserAction = false) {
+      const t = document.getElementById("f-type").value;
+      const showWeight = ["k21", "k18", "k24", "bullion", "kasr", "cut", "transfer"].includes(t);
+      const showAssay = (t === "bullion" || t === "kasr");
+      document.getElementById("wrap-weight").classList.toggle("hidden", !showWeight);
+      document.getElementById("wrap-assay").classList.toggle("hidden", !showAssay);
+      document.getElementById("wrap-price").classList.toggle("hidden", t !== "cut");
+      document.getElementById("wrap-cash").classList.toggle("hidden", t !== "cash");
+      document.getElementById("wrap-fees").classList.toggle("hidden", t === "cash");
+
+      const lbl = document.getElementById("lbl-weight");
+      if (t === "k18") lbl.textContent = "الوزن عيار 18 (جم)";
+      else if (t === "k24") lbl.textContent = "الوزن عيار 24 (جم)";
+      else if (t === "bullion") lbl.textContent = "وزن السبيكة قبل التحليل (جم)";
+      else if (t === "kasr") lbl.textContent = "وزن الكسر (جم)";
+      else if (t === "cut") lbl.textContent = "وزن القطع ع21 (جم)";
+      else lbl.textContent = "الوزن عيار 21 (جم)";
+
+      if (isUserAction) {
+        if (t === "bullion") document.getElementById("f-assay").value = "999.9";
+        else if (t === "kasr") {
+          document.getElementById("f-assay").value = "875";
+          setFormInk("blue");
+        } else if (t === "wage") {
+          setFormInk("red");
+        }
+      }
+
+      const feesLbl = document.getElementById("lbl-fees");
+      feesLbl.textContent = t === "wage" ? "مبلغ الأجرة (ج.م)" : "أجور / مصنعية (ج.م)";
+
+      updateLiveCalc();
+    }
+
+    function updateLiveCalc() {
+      const t = document.getElementById("f-type").value;
+      const w = parseFloat(document.getElementById("f-weight").value) || 0;
+      const assay = parseFloat(document.getElementById("f-assay").value) || 875;
+      const price = parseFloat(document.getElementById("f-price").value) || 0;
+      const fees = parseFloat(document.getElementById("f-fees").value) || 0;
+      const cashIn = parseFloat(document.getElementById("f-cash").value) || 0;
+
+      let eq21 = 0;
+      let totalCash = 0;
+      if (t === "k21" || t === "transfer") { eq21 = w; totalCash = fees; }
+      else if (t === "k18") { eq21 = (w * 750) / 875; totalCash = fees; }
+      else if (t === "k24") { eq21 = (w * 24) / 21; totalCash = fees; }
+      else if (t === "bullion" || t === "kasr") { eq21 = (w * assay) / 875; totalCash = fees; }
+      else if (t === "cut") { eq21 = w; totalCash = (w * price) + fees; }
+      else if (t === "wage") { eq21 = 0; totalCash = fees; }
+      else if (t === "cash") { eq21 = 0; totalCash = cashIn; }
+
+      const subKey = getSubWarehouseKey(t);
+      const whBadge = document.getElementById("calc-wh-badge");
+      if (subKey === "new18") { whBadge.className = "wh-badge k18"; whBadge.textContent = "💎 مخزن عيار 18"; }
+      else if (subKey === "new24") { whBadge.className = "wh-badge k24"; whBadge.textContent = "👑 مخزن عيار 24"; }
+      else if (subKey === "bullion") { whBadge.className = "wh-badge bullion"; whBadge.textContent = "🪙 مخزن السبائك"; }
+      else if (subKey === "kasr") { whBadge.className = "wh-badge kasr"; whBadge.textContent = "♻️ مخزن الكسر"; }
+      else if (subKey === "cash") { whBadge.className = "wh-badge cash"; whBadge.textContent = "💵 مخزن النقدية"; }
+      else { whBadge.className = "wh-badge new"; whBadge.textContent = "🥇 مخزن عيار 21"; }
+
+      document.getElementById("calc-eq21").textContent = `${fmtNum(eq21, 3)} جم`;
+      const cashWrap = document.getElementById("preview-cash-wrap");
+      if (t === "wage") {
+        cashWrap.innerHTML = `مبلغ الأجرة (مكسب مستقل عن الذهب): <strong id="calc-cash">${fmtNum(Math.round(totalCash), 0)} ج.م</strong>`;
+      } else {
+        cashWrap.innerHTML = `إجمالي النقدية المُرحّلة: <strong id="calc-cash">${fmtNum(Math.round(totalCash), 0)} ج.م</strong>`;
+      }
+    }
+
+    function defaultNoteFor(t, w, assay, price) {
+      if (t === "k21") return "ذهب عيار 21";
+      if (t === "k18") return `ذهب عيار 18 (${w} جم)`;
+      if (t === "k24") return `ذهب عيار 24 (${w} جم)`;
+      if (t === "bullion") return `سبيكة تحليل ${assay} (${w} جم)`;
+      if (t === "kasr") return assay === 875 ? `كسر ع21 (${w} جم)` : `كسر تحليل ${assay} (${w} جم)`;
+      if (t === "cut") return `قطع ${w} جم × ${fmtNum(price)}`;
+      if (t === "wage") return "أجرة / مصنعية";
+      if (t === "transfer") return "حوالة ذهب ع21";
+      return "سداد نقدي / حوالة";
+    }
+
+    function clearDailyFormFields() {
+      document.getElementById("f-weight").value = "";
+      document.getElementById("f-price").value = "";
+      document.getElementById("f-fees").value = "";
+      document.getElementById("f-cash").value = "";
+      document.getElementById("f-note").value = "";
+      updateLiveCalc();
+    }
+
+    function focusNewEntry() {
+      cancelEditTx(false);
+      document.getElementById("daily-form-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("f-customer").focus();
+    }
+
+    function addEntryForActiveCustomer() {
+      switchView("daily");
+      cancelEditTx(false);
+      if (activeCustomer) {
+        document.getElementById("f-customer").value = activeCustomer;
+        const t = document.getElementById("f-type").value;
+        if (t === "wage") document.getElementById("f-fees").focus();
+        else if (t === "cash") document.getElementById("f-cash").focus();
+        else document.getElementById("f-weight").focus();
+      } else {
+        document.getElementById("f-customer").focus();
+      }
+      document.getElementById("daily-form-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function saveDailyEntry(e) {
+      e.preventDefault();
+      const dateVal = normalizeDateKey(document.getElementById("f-date").value);
+      const cust = document.getElementById("f-customer").value.trim();
+      const t = document.getElementById("f-type").value;
+      const w = parseFloat(document.getElementById("f-weight").value) || 0;
+      const assay = parseFloat(document.getElementById("f-assay").value) || 875;
+      const price = parseFloat(document.getElementById("f-price").value) || 0;
+      const fees = parseFloat(document.getElementById("f-fees").value) || 0;
+      const cashIn = parseFloat(document.getElementById("f-cash").value) || 0;
+      const note = document.getElementById("f-note").value.trim();
+
+      if (!cust) return showToast("اكتب اسم العميل أولاً", "error");
+      if (t === "cash" && cashIn <= 0) return showToast("أدخل مبلغ النقدية", "error");
+      if (t === "wage" && fees <= 0) return showToast("أدخل مبلغ الأجرة", "error");
+      if (t !== "cash" && t !== "wage" && w <= 0) return showToast("أدخل الوزن بالجرام", "error");
+      if (t === "cut" && price <= 0) return showToast("أدخل سعر الجرام للقطع", "error");
+
+      ensureCustomerExists(cust);
+
+      let computedCash = 0;
+      if (t === "cash") computedCash = cashIn;
+      else if (t === "wage") computedCash = fees;
+      else if (t === "cut") computedCash = Math.round(w * price + fees);
+      else computedCash = fees;
+
+      const txObj = {
+        id: editingTxId || nextTxId++,
+        date: dateVal,
+        customer: cust,
+        ink: formInk,
+        type: t,
+        warehouse: getWarehouseKey(t),
+        c21: (t === "k21" || t === "transfer") ? w : 0,
+        c18: t === "k18" ? w : 0,
+        c24: t === "k24" ? w : 0,
+        assay: (t === "bullion" || t === "kasr") ? assay : 875,
+        assayWeight: t === "bullion" ? w : 0,
+        kasrWeight: t === "kasr" ? w : 0,
+        fees: t === "cash" ? 0 : fees,
+        hawala: t === "cash" ? cashIn : 0,
+        cutWeight: t === "cut" ? w : 0,
+        cutPrice: t === "cut" ? price : 0,
+        cash: computedCash,
+        note: note || defaultNoteFor(t, w, assay, price)
+      };
+
+      if (editingTxId) {
+        const idx = transactions.findIndex(x => x.id === editingTxId);
+        if (idx !== -1) transactions[idx] = txObj;
+        cancelEditTx(false);
+        showToast("تم حفظ التعديل وتحديث المخزن بنجاح", "info");
+      } else {
+        transactions.push(txObj);
+        showToast(`تم التسجيل والترحيل إلى دفتر "${cust}" والمخزن بنجاح`, "success");
+      }
+
+      activeCustomer = cust;
+      selectedTxId = txObj.id;
+      clearDailyFormFields();
+      saveState();
+      renderAll();
+    }
+
+    function selectTxRow(id) {
+      selectedTxId = id;
+      renderDailyTable();
+      renderLedgerTable();
+    }
+
+    function editSelectedTx() {
+      if (!selectedTxId) return showToast("اضغط على عملية من الجدول أولاً لتحديدها", "error");
+      startEditTx(selectedTxId);
+    }
+
+    function startEditTx(id) {
+      const tx = transactions.find(x => x.id === id);
+      if (!tx) return;
+      editingTxId = tx.id;
+      selectedTxId = tx.id;
+
+      switchView("daily");
+      document.getElementById("f-date").value = normalizeDateKey(tx.date);
+      document.getElementById("f-customer").value = tx.customer;
+      document.getElementById("f-type").value = tx.type;
+      onMoveTypeChange(false);
+      setFormInk(tx.ink);
+
+      let w = 0;
+      if (tx.type === "k21" || tx.type === "transfer") w = tx.c21;
+      else if (tx.type === "k18") w = tx.c18;
+      else if (tx.type === "k24") w = tx.c24;
+      else if (tx.type === "bullion") w = tx.assayWeight;
+      else if (tx.type === "kasr") w = tx.kasrWeight;
+      else if (tx.type === "cut") w = tx.cutWeight;
+
+      document.getElementById("f-weight").value = w || "";
+      document.getElementById("f-assay").value = tx.assay || 875;
+      document.getElementById("f-price").value = tx.cutPrice || "";
+      document.getElementById("f-fees").value = tx.fees || "";
+      document.getElementById("f-cash").value = tx.type === "cash" ? tx.cash : "";
+      document.getElementById("f-note").value = tx.note || "";
+      updateLiveCalc();
+
+      document.getElementById("edit-banner").classList.remove("hidden");
+      document.getElementById("edit-banner-text").textContent = `✏️ جاري تعديل عملية العميل: ${tx.customer} (${fmtDateDisplay(tx.date)})`;
+      document.getElementById("daily-form-heading").textContent = "✏️ تعديل حركة في شيت سداد";
+      const submitBtn = document.getElementById("btn-form-submit");
+      submitBtn.className = "btn btn-edit";
+      submitBtn.textContent = "💾 حفظ التعديل";
+
+      document.getElementById("daily-form-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function cancelEditTx(clearFields = true) {
+      editingTxId = null;
+      document.getElementById("edit-banner").classList.add("hidden");
+      document.getElementById("daily-form-heading").textContent = "➕ تسجيل حركة جديدة في شيت سداد";
+      const submitBtn = document.getElementById("btn-form-submit");
+      submitBtn.className = "btn btn-add";
+      submitBtn.textContent = "➕ إضافة وترحيل فوري";
+      if (clearFields) clearDailyFormFields();
+    }
+
+    function deleteSelectedTx() {
+      if (!selectedTxId) return showToast("اضغط على عملية من الجدول أولاً لتحديدها", "error");
+      deleteTxById(selectedTxId);
+    }
+
+    function deleteTxById(id) {
+      const tx = transactions.find(x => x.id === id);
+      if (!tx) return;
+      if (!confirm(`نقل عملية "${tx.customer}" بتاريخ ${fmtDateDisplay(tx.date)} إلى سلة المحذوفات؟`)) return;
+
+      // نقل للسلة مع إمكانية الاسترجاع الكامل
+      trashBin.unshift({
+        trashId: nextTrashId++,
+        kind: "tx",
+        deletedAt: todayISO(),
+        recordDate: tx.date,
+        title: `${tx.customer} — ${tx.note}`,
+        summary: `${calcTxGold21(tx) > 0 ? fmtNum(calcTxGold21(tx), 3) + " جم | " : ""}${tx.cash ? fmtNum(tx.cash) + " ج.م" : ""}`,
+        payload: { ...tx }
+      });
+
+      transactions = transactions.filter(x => x.id !== id);
+      if (selectedTxId === id) selectedTxId = null;
+      if (editingTxId === id) cancelEditTx(true);
+      saveState();
+      renderAll();
+      showToast("تم نقل العملية إلى سلة المحذوفات (يمكنك استرجاعها في أي وقت)", "info");
+    }
+
+    function refreshCustomerDatalist() {
+      const list = getCustomerSummaries();
+      document.getElementById("customers-datalist").innerHTML =
+        list.map(c => `<option value="${escapeHtml(c.name)}"></option>`).join("");
+    }
+
+    function openCustomerFromDaily(name) {
+      activeCustomer = name;
+      switchView("ledger");
+    }
+
+    function renderDailyTable() {
+      const q = (document.getElementById("daily-search").value || "").trim().toLowerCase();
+      const sorted = [...transactions].sort(compareNewestFirst);
+      const filtered = q
+        ? sorted.filter(tx => tx.customer.toLowerCase().includes(q) || (tx.note || "").toLowerCase().includes(q))
+        : sorted;
+
+      let totalGold21 = 0;
+      let totalCash = 0;
+      for (const tx of transactions) {
+        totalGold21 += calcTxGold21(tx);
+        totalCash += Number(tx.cash || 0);
+      }
+
+      const snap = getTotalsSnapshot();
+      const tbody = document.getElementById("daily-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10">
+              <div class="empty-state">
+                <div class="e-icon">📋</div>
+                <h3>لا توجد عمليات مسجلة حالياً</h3>
+                <p>ابدأ بإضافة أول عملية من النموذج بالأعلى وستُرحّل تلقائياً لدفتر العميل والمخزن المناسب.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filtered.map(tx => {
+          const whKey = getWarehouseKey(tx.type);
+          const subKey = getSubWarehouseKey(tx.type);
+          const g21 = calcTxGold21(tx);
+          const selClass = selectedTxId === tx.id ? "row-selected" : "";
+          const wageBadge = tx.type === "wage" ? `<span class="wage-tag">أجرة</span>` : "";
+
+          const newCol = whKey === "new" && g21 > 0 ? fmtNum(g21, 3) : "—";
+          const kasrCol = whKey === "kasr" && g21 > 0 ? fmtNum(g21, 3) : "—";
+
+          let specCol = "—";
+          if (tx.c18) specCol = `ع18: ${fmtNum(tx.c18, 2)} جم`;
+          else if (tx.c24) specCol = `ع24: ${fmtNum(tx.c24, 2)} جم`;
+          else if (tx.assayWeight) specCol = `سبيكة ${fmtNum(tx.assayWeight, 2)} (${tx.assay})`;
+          else if (tx.kasrWeight && tx.assay && tx.assay !== 875) specCol = `كسر ${fmtNum(tx.kasrWeight, 2)} (${tx.assay})`;
+
+          let cashCutCol = "—";
+          if (tx.cutWeight) cashCutCol = `<span class="num">${fmtNum(tx.cutWeight, 2)} × ${fmtNum(tx.cutPrice)}</span>`;
+          else if (tx.cash) cashCutCol = `<span class="num">${fmtNum(tx.cash)} ج.م</span>`;
+
+          return `
+            <tr class="ink-${tx.ink} ${selClass}" onclick="selectTxRow(${tx.id})" ondblclick="startEditTx(${tx.id})">
+              <td class="num">${fmtDateDisplay(tx.date)}</td>
+              <td class="text-right" style="font-weight:800;text-decoration:underline;" onclick="event.stopPropagation(); openCustomerFromDaily('${escapeAttr(tx.customer)}')">
+                <span class="ink-dot"></span>${escapeHtml(tx.customer)}
+              </td>
+              <td>${getWarehouseBadgeHtml(subKey)}</td>
+              <td class="num">${newCol}</td>
+              <td class="num">${kasrCol}</td>
+              <td>${specCol}</td>
+              <td class="num">${tx.fees ? fmtNum(tx.fees) : "—"}</td>
+              <td>${cashCutCol}</td>
+              <td class="text-right">${wageBadge}<span>${escapeHtml(tx.note)}</span></td>
+              <td onclick="event.stopPropagation()">
+                <div class="row-actions-cell">
+                  <button type="button" class="btn btn-edit btn-xs" onclick="startEditTx(${tx.id})">✏️ تعديل</button>
+                  <button type="button" class="btn btn-delete btn-xs" onclick="deleteTxById(${tx.id})">🗑️ حذف</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("kpi-daily-gold").textContent = `${fmtNum(totalGold21, 3)} جم`;
+      document.getElementById("kpi-daily-cash").textContent = `${fmtNum(totalCash)} ج.م`;
+      document.getElementById("kpi-daily-net-wages").textContent = `${fmtNum(snap.netWages)} ج.م`;
+      document.getElementById("kpi-daily-wages-sub").textContent = `أجور: ${fmtNum(snap.grossWages)} − مصروفات: ${fmtNum(snap.totalExpenses)}`;
+      document.getElementById("kpi-cust-tx").textContent = `${getCustomerSummaries().length} عميل • ${transactions.length} عملية`;
+    }
+
+    function openCustomerModal(mode) {
+      customerModalMode = mode;
+      const titleEl = document.getElementById("mc-modal-title");
+      const nameEl = document.getElementById("mc-cust-name");
+      const phoneEl = document.getElementById("mc-cust-phone");
+      const saveBtn = document.getElementById("mc-save-btn");
+
+      if (mode === "edit") {
+        if (!activeCustomer) return showToast("اختر عميلاً من القائمة أولاً لتعديله", "error");
+        const found = customers.find(c => c.name === activeCustomer) || { name: activeCustomer, phone: "" };
+        titleEl.textContent = "✏️ تعديل بيانات العميل";
+        nameEl.value = found.name;
+        phoneEl.value = found.phone || "";
+        saveBtn.className = "btn btn-edit";
+        saveBtn.textContent = "💾 حفظ التعديل";
+      } else {
+        titleEl.textContent = "➕ إضافة عميل جديد";
+        nameEl.value = "";
+        phoneEl.value = "";
+        saveBtn.className = "btn btn-add";
+        saveBtn.textContent = "➕ إضافة العميل";
+      }
+      document.getElementById("modal-customer").classList.add("open");
+      setTimeout(() => nameEl.focus(), 50);
+    }
+
+    function closeCustomerModal() {
+      document.getElementById("modal-customer").classList.remove("open");
+    }
+
+    function saveCustomerModal() {
+      const newName = document.getElementById("mc-cust-name").value.trim();
+      const newPhone = document.getElementById("mc-cust-phone").value.trim();
+      if (!newName) return showToast("اكتب اسم العميل أولاً", "error");
+
+      if (customerModalMode === "edit") {
+        const oldName = activeCustomer;
+        if (newName !== oldName && customers.some(c => c.name === newName)) {
+          return showToast("يوجد عميل آخر بنفس هذا الاسم بالفعل", "error");
+        }
+        const cObj = customers.find(c => c.name === oldName);
+        if (cObj) { cObj.name = newName; cObj.phone = newPhone; }
+        else customers.unshift({ name: newName, phone: newPhone });
+
+        transactions.forEach(tx => { if (tx.customer === oldName) tx.customer = newName; });
+        activeCustomer = newName;
+        showToast("تم تعديل اسم وبيانات العميل بنجاح", "info");
+      } else {
+        if (customers.some(c => c.name === newName)) {
+          return showToast("هذا العميل مسجل بالفعل", "error");
+        }
+        customers.unshift({ name: newName, phone: newPhone });
+        activeCustomer = newName;
+        showToast(`تم إضافة العميل "${newName}" بنجاح`, "success");
+      }
+
+      closeCustomerModal();
+      saveState();
+      renderAll();
+    }
+
+    function deleteActiveCustomer() {
+      if (!activeCustomer) return showToast("اختر عميلاً من القائمة أولاً لحذفه", "error");
+      if (!confirm(`نقل العميل "${activeCustomer}" وجميع حركاته إلى سلة المحذوفات؟`)) return;
+      const toDel = activeCustomer;
+      const custRecord = customers.find(c => c.name === toDel) || { name: toDel, phone: "" };
+      const custTxs = transactions.filter(tx => tx.customer === toDel);
+
+      trashBin.unshift({
+        trashId: nextTrashId++,
+        kind: "customer",
+        deletedAt: todayISO(),
+        recordDate: todayISO(),
+        title: `ملف العميل: ${toDel}`,
+        summary: `يشمل ${custTxs.length} حركة مسجلة`,
+        payload: {
+          customer: { ...custRecord },
+          transactions: custTxs.map(t => ({ ...t }))
+        }
+      });
+
+      customers = customers.filter(c => c.name !== toDel);
+      transactions = transactions.filter(tx => tx.customer !== toDel);
+      activeCustomer = customers.length ? customers[0].name : "";
+      selectedTxId = null;
+      saveState();
+      renderAll();
+      showToast(`تم نقل العميل "${toDel}" إلى سلة المحذوفات`, "info");
+    }
+
+    function renderCustomerSidebar() {
+      const q = (document.getElementById("cust-filter-input").value || "").trim().toLowerCase();
+      const list = getCustomerSummaries().filter(c => !q || c.name.toLowerCase().includes(q));
+      const box = document.getElementById("cust-sidebar-list");
+
+      if (!list.length) {
+        box.innerHTML = `
+          <div class="empty-state" style="padding:26px 10px;">
+            <div class="e-icon" style="font-size:28px;">👤</div>
+            <p>لا يوجد عملاء حالياً.<br>اضغط <strong>➕ إضافة</strong> لإضافة أول عميل.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (!activeCustomer || !list.some(c => c.name === activeCustomer)) {
+        if (!q) activeCustomer = list[0].name;
+      }
+
+      box.innerHTML = list.map(c => {
+        const isActive = c.name === activeCustomer;
+        return `
+          <div class="cust-item ${isActive ? 'active' : ''}" onclick="selectLedgerCustomer('${escapeAttr(c.name)}')">
+            <div class="cust-item-name">${escapeHtml(c.name)}</div>
+            <div class="cust-item-meta">
+              <span class="num">${fmtNum(Math.abs(c.gold), 3)} جم</span>
+              <span class="num">${fmtNum(Math.abs(c.cash))} ج.م</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectLedgerCustomer(name) {
+      activeCustomer = name;
+      renderCustomerSidebar();
+      renderLedgerTable();
+    }
+
+    function clearLedgerDate() {
+      document.getElementById("ledger-as-of").value = "";
+      renderLedgerTable();
+    }
+
+    function computeCustomerLedgerRows(customerName, asOf = "") {
+      const asOfNorm = asOf ? normalizeDateKey(asOf) : "";
+      const chrono = transactions
+        .filter(tx => tx.customer === customerName && (!asOfNorm || normalizeDateKey(tx.date) <= asOfNorm))
+        .sort(compareOldestFirst);
+
+      let runGold = 0;
+      let runCash = 0;
+      const enriched = chrono.map(tx => {
+        const g21 = calcTxGold21(tx);
+        const sign = tx.ink === "red" ? 1 : -1;
+        runGold = r3(runGold + sign * g21);
+        runCash = Math.round(runCash + sign * Number(tx.cash || 0));
+        return { tx, g21, runGold, runCash };
+      });
+
+      enriched.reverse();
+      return { rows: enriched, finalGold: runGold, finalCash: runCash };
+    }
+
+    function renderLedgerTable() {
+      const asOf = document.getElementById("ledger-as-of").value;
+      const tbody = document.getElementById("ledger-tbody");
+
+      if (!activeCustomer) {
+        document.getElementById("ledger-cust-title").textContent = "📒 دفتر حساب العميل";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8">
+              <div class="empty-state">
+                <div class="e-icon">📒</div>
+                <h3>لم يتم اختيار عميل بعد</h3>
+                <p>أضف عميلاً جديداً من القائمة الجانبية أو سجّل أول حركة من شيت سداد.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        document.getElementById("ledger-sum-gold-val").textContent = "0.000 جم";
+        document.getElementById("ledger-sum-gold-sub").textContent = "—";
+        document.getElementById("ledger-sum-cash-val").textContent = "0 ج.م";
+        document.getElementById("ledger-sum-cash-sub").textContent = "—";
+        return;
+      }
+
+      document.getElementById("ledger-cust-title").textContent =
+        `📒 دفتر حساب: ${activeCustomer}` + (asOf ? ` (حتى ${fmtDateDisplay(asOf)})` : " (الأحدث أولاً)");
+
+      const { rows, finalGold, finalCash } = computeCustomerLedgerRows(activeCustomer, asOf);
+
+      if (!rows.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8">
+              <div class="empty-state" style="padding:32px;">
+                <p>لا توجد حركات مسجلة لهذا العميل حتى الآن. اضغط <strong>➕ إضافة حركة للعميل</strong> للبدء.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+      } else {
+        let html = rows.map(({ tx, g21, runGold, runCash }) => {
+          const split = g21 > 0 ? splitGramsMilli(g21) : null;
+          let details = (tx.type === "wage" ? `<span class="wage-tag">أجرة</span>` : "") + escapeHtml(tx.note);
+          if (tx.cutWeight) details += ` <small style="opacity:.85;">(${fmtNum(tx.cutWeight, 2)} جم × ${fmtNum(tx.cutPrice)})</small>`;
+          else if (tx.assayWeight) details += ` <small style="opacity:.85;">(سبيكة ${fmtNum(tx.assayWeight, 2)} × ${tx.assay} ÷ 875)</small>`;
+          else if (tx.kasrWeight && tx.assay && tx.assay !== 875) details += ` <small style="opacity:.85;">(كسر ${fmtNum(tx.kasrWeight, 2)} × ${tx.assay} ÷ 875)</small>`;
+          else if (tx.c18) details += ` <small style="opacity:.85;">(ع18: ${fmtNum(tx.c18, 2)} جم)</small>`;
+          else if (tx.c24) details += ` <small style="opacity:.85;">(ع24: ${fmtNum(tx.c24, 2)} جم)</small>`;
+          const selClass = selectedTxId === tx.id ? "row-selected" : "";
+
+          return `
+            <tr class="ink-${tx.ink} ${selClass}" onclick="selectTxRow(${tx.id})" ondblclick="startEditTx(${tx.id})">
+              <td class="num milli-col">${split ? split.m : "—"}</td>
+              <td class="num gram-col">${split ? split.g : "—"}</td>
+              <td class="text-right"><span class="ink-dot"></span>${details}</td>
+              <td class="num">${tx.cash ? fmtNum(tx.cash) : "—"}</td>
+              <td class="num">${fmtDateDisplay(tx.date)}</td>
+              <td class="num bal-col">${fmtNum(runGold, 3)}</td>
+              <td class="num bal-col">${fmtNum(runCash)}</td>
+              <td onclick="event.stopPropagation()">
+                <div class="row-actions-cell">
+                  <button type="button" class="btn btn-edit btn-xs" onclick="startEditTx(${tx.id})">✏️ تعديل</button>
+                  <button type="button" class="btn btn-delete btn-xs" onclick="deleteTxById(${tx.id})">🗑️ حذف</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        const finalSplit = splitGramsMilli(finalGold);
+        html += `
+          <tr class="total-row">
+            <td class="num">${finalSplit.m}</td>
+            <td class="num">${finalSplit.g}</td>
+            <td class="text-right">صافي الرصيد النهائي (${rows.length} حركة)</td>
+            <td class="num">${fmtNum(Math.abs(finalCash))}</td>
+            <td>—</td>
+            <td class="num">${fmtNum(finalGold, 3)} جم</td>
+            <td class="num">${fmtNum(finalCash)} ج.م</td>
+            <td>—</td>
+          </tr>
+        `;
+        tbody.innerHTML = html;
+      }
+
+      const gStatus = finalGold > 0.001 ? "رصيد ذهب (أحمر / عليه)" : (finalGold < -0.001 ? "رصيد ذهب (أزرق / له)" : "الذهب متصفر");
+      const cStatus = finalCash > 0 ? "رصيد نقدية (أحمر / عليه)" : (finalCash < 0 ? "رصيد نقدية (أزرق / له)" : "النقدية متصفرة");
+      document.getElementById("ledger-sum-gold-lbl").textContent = gStatus;
+      document.getElementById("ledger-sum-gold-val").textContent = `${fmtNum(Math.abs(finalGold), 3)} جم`;
+      const sp = splitGramsMilli(finalGold);
+      document.getElementById("ledger-sum-gold-sub").textContent = `${sp.g} جرام و ${sp.m} مللي (موحّد عيار 21)`;
+
+      document.getElementById("ledger-sum-cash-lbl").textContent = cStatus;
+      document.getElementById("ledger-sum-cash-val").textContent = `${fmtNum(Math.abs(finalCash))} ج.م`;
+      document.getElementById("ledger-sum-cash-sub").textContent = asOf ? `محسوب حتى تاريخ ${fmtDateDisplay(asOf)}` : "محسوب حتى آخر حركة مسجلة";
+    }
+
+    function openOpeningModal() {
+      document.getElementById("op-new21").value = openingBalances.new21 || "";
+      document.getElementById("op-new18").value = openingBalances.new18 || "";
+      document.getElementById("op-new24").value = openingBalances.new24 || "";
+      document.getElementById("op-new-bullion").value = openingBalances.newBullion || "";
+      document.getElementById("op-kasr").value = openingBalances.kasrGold || "";
+      document.getElementById("op-cash").value = openingBalances.cash || "";
+      document.getElementById("modal-opening").classList.add("open");
+    }
+
+    function closeOpeningModal() {
+      document.getElementById("modal-opening").classList.remove("open");
+    }
+
+    function saveOpeningBalances() {
+      openingBalances.new21 = parseFloat(document.getElementById("op-new21").value) || 0;
+      openingBalances.new18 = parseFloat(document.getElementById("op-new18").value) || 0;
+      openingBalances.new24 = parseFloat(document.getElementById("op-new24").value) || 0;
+      openingBalances.newBullion = parseFloat(document.getElementById("op-new-bullion").value) || 0;
+      openingBalances.kasrGold = parseFloat(document.getElementById("op-kasr").value) || 0;
+      openingBalances.cash = parseFloat(document.getElementById("op-cash").value) || 0;
+      closeOpeningModal();
+      saveState();
+      renderWarehouseView();
+      showToast("تم حفظ الأرصدة الافتتاحية لجميع العيارات والمخازن بنجاح", "success");
+    }
+
+    function setWarehouseFilter(key, btn) {
+      whFilter = key;
+      document.querySelectorAll("#view-warehouse .chip").forEach(c => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderWarehouseView();
+    }
+
+    function renderWarehouseView() {
+      const snap = getTotalsSnapshot();
+
+      document.getElementById("wh-new-total").textContent = `${fmtNum(snap.newTotal, 3)} جم`;
+      document.getElementById("wh-new-open").textContent = `${fmtNum(snap.openNewEq21, 3)} جم`;
+      document.getElementById("wh-new-in").textContent = `+${fmtNum(snap.newIn, 3)} جم`;
+      document.getElementById("wh-new-out").textContent = `-${fmtNum(snap.newOut, 3)} جم`;
+      const spNew = splitGramsMilli(snap.newTotal);
+      document.getElementById("wh-new-split").textContent = `${spNew.g} جم و ${spNew.m} مللي`;
+
+      document.getElementById("wh-k21-total").textContent = `${fmtNum(snap.k21.total, 3)} جم`;
+      document.getElementById("wh-k21-open").textContent = `${fmtNum(snap.k21.open, 3)} جم`;
+      document.getElementById("wh-k21-in").textContent = `+${fmtNum(snap.k21.inW, 3)} جم`;
+      document.getElementById("wh-k21-out").textContent = `-${fmtNum(snap.k21.outW, 3)} جم`;
+
+      document.getElementById("wh-k18-total").textContent = `${fmtNum(snap.k18.total, 3)} جم`;
+      document.getElementById("wh-k18-open").textContent = `${fmtNum(snap.k18.open, 3)} جم`;
+      document.getElementById("wh-k18-in").textContent = `+${fmtNum(snap.k18.inW, 3)} جم`;
+      document.getElementById("wh-k18-out").textContent = `-${fmtNum(snap.k18.outW, 3)} جم`;
+      document.getElementById("wh-k18-eq21").textContent = `${fmtNum(snap.k18.eq21, 3)} جم`;
+
+      document.getElementById("wh-k24-total").textContent = `${fmtNum(snap.k24.total, 3)} جم`;
+      document.getElementById("wh-k24-open").textContent = `${fmtNum(snap.k24.open, 3)} جم`;
+      document.getElementById("wh-k24-in").textContent = `+${fmtNum(snap.k24.inW, 3)} جم`;
+      document.getElementById("wh-k24-out").textContent = `-${fmtNum(snap.k24.outW, 3)} جم`;
+      document.getElementById("wh-k24-eq21").textContent = `${fmtNum(snap.k24.eq21, 3)} جم`;
+
+      document.getElementById("wh-bul-total").textContent = `${fmtNum(snap.bullion.total, 3)} جم`;
+      document.getElementById("wh-bul-open").textContent = `${fmtNum(snap.bullion.open, 3)} جم`;
+      document.getElementById("wh-bul-in").textContent = `+${fmtNum(snap.bullion.inW, 3)} جم`;
+      document.getElementById("wh-bul-out").textContent = `-${fmtNum(snap.bullion.outW, 3)} جم`;
+      document.getElementById("wh-bul-eq21").textContent = `${fmtNum(snap.bullion.eq21, 3)} جم`;
+
+      document.getElementById("wh-kasr-total").textContent = `${fmtNum(snap.kasrTotal, 3)} جم`;
+      document.getElementById("wh-kasr-open").textContent = `${fmtNum(openingBalances.kasrGold, 3)} جم`;
+      document.getElementById("wh-kasr-in").textContent = `+${fmtNum(snap.kasrIn, 3)} جم`;
+      document.getElementById("wh-kasr-out").textContent = `-${fmtNum(snap.kasrOut, 3)} جم`;
+      const spKasr = splitGramsMilli(snap.kasrTotal);
+      document.getElementById("wh-kasr-split").textContent = `${spKasr.g} جم و ${spKasr.m} مللي`;
+
+      document.getElementById("wh-cash-total").textContent = `${fmtNum(snap.cashTotal)} ج.م`;
+      document.getElementById("wh-cash-open").textContent = `${fmtNum(openingBalances.cash)} ج.م`;
+      document.getElementById("wh-cash-flow").textContent = `${snap.cashFlow >= 0 ? "+" : ""}${fmtNum(snap.cashFlow)} ج.م`;
+      document.getElementById("wh-wages-gross").textContent = `+${fmtNum(snap.grossWages)} ج.م`;
+      document.getElementById("wh-wages-exp").textContent = `-${fmtNum(snap.totalExpenses)} ج.م`;
+      document.getElementById("wh-wages-net").textContent = `${fmtNum(snap.netWages)} ج.م`;
+
+      const typeNames = {
+        k21: "ذهب عيار 21",
+        k18: "ذهب عيار 18",
+        k24: "ذهب عيار 24",
+        bullion: "سبائك / تحليل",
+        kasr: "كسر",
+        cut: "قطع ذهب ع21",
+        transfer: "حوالة ذهب ع21",
+        wage: "أجرة (مكسب)",
+        cash: "نقدية / حوالة"
+      };
+
+      const logItems = [];
+      for (const tx of transactions) {
+        const wh = getWarehouseKey(tx.type);
+        const sub = getSubWarehouseKey(tx.type);
+        const g21 = calcTxGold21(tx);
+        const phys = getTxPhysicalWeight(tx);
+        const sign = tx.ink === "blue" ? 1 : -1;
+        const gDelta = g21 > 0 ? sign * g21 : 0;
+        const physDelta = phys.w > 0 ? sign * phys.w : 0;
+
+        let cDelta = 0;
+        if (tx.type === "wage") cDelta = Number(tx.fees || 0);
+        else if (tx.type === "cash") cDelta = sign * Number(tx.cash || 0);
+        else if (tx.type === "cut") cDelta = sign * Math.round(Number(tx.cutWeight || 0) * Number(tx.cutPrice || 0)) + Number(tx.fees || 0);
+        else if (tx.fees) cDelta = Number(tx.fees || 0);
+
+        logItems.push({
+          date: normalizeDateKey(tx.date),
+          seq: Number(tx.id || 0),
+          isExpense: false,
+          whKey: wh,
+          subKey: sub,
+          hasCashImpact: cDelta !== 0,
+          typeLabel: typeNames[tx.type] || tx.type,
+          party: `${tx.customer} — ${tx.note}`,
+          physDelta,
+          physLabel: phys.label,
+          gDelta,
+          cDelta
+        });
+      }
+
+      for (const ex of expenses) {
+        logItems.push({
+          date: normalizeDateKey(ex.date),
+          seq: Number(ex.id || 0) + 1000000,
+          isExpense: true,
+          whKey: "cash",
+          subKey: "exp",
+          hasCashImpact: true,
+          typeLabel: "مصروف (مخصوم من الأجور)",
+          party: ex.note,
+          physDelta: 0,
+          physLabel: "",
+          gDelta: 0,
+          cDelta: -Number(ex.amount || 0)
+        });
+      }
+
+      logItems.sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return b.seq - a.seq;
+      });
+
+      const filtered = logItems.filter(item => {
+        if (whFilter === "all") return true;
+        if (whFilter === "new") return item.whKey === "new";
+        if (whFilter === "cash") return item.whKey === "cash" || item.hasCashImpact;
+        return item.subKey === whFilter;
+      });
+
+      const tbody = document.getElementById("wh-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty-state" style="padding:34px;">
+                <div class="e-icon">🏛️</div>
+                <h3>لا توجد حركات مسجلة في هذا المخزن حتى الآن</h3>
+                <p>أي عملية تسجلها في شيت السداد أو المصروفات ستظهر هنا لحظياً مرتبة من الأحدث للأقدم.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filtered.map(item => {
+          const badge = item.isExpense ? getWarehouseBadgeHtml("exp") : getWarehouseBadgeHtml(item.subKey);
+          const physText = item.physDelta
+            ? `<span class="num" style="color:${item.physDelta > 0 ? '#059669' : '#dc2626'};">${item.physDelta > 0 ? "+" : ""}${fmtNum(item.physDelta, 3)} جم</span> <small style="color:var(--muted);">(${escapeHtml(item.physLabel)})</small>`
+            : "—";
+          const gText = item.gDelta
+            ? `<span class="num" style="color:${item.gDelta > 0 ? '#059669' : '#dc2626'};">${item.gDelta > 0 ? "+" : ""}${fmtNum(item.gDelta, 3)} جم</span>`
+            : "—";
+          const cText = item.cDelta
+            ? `<span class="num" style="color:${item.cDelta > 0 ? '#059669' : '#e11d48'};">${item.cDelta > 0 ? "+" : ""}${fmtNum(item.cDelta)} ج.م</span>`
+            : "—";
+          return `
+            <tr style="cursor:default;">
+              <td class="num">${fmtDateDisplay(item.date)}</td>
+              <td>${badge}</td>
+              <td style="font-weight:700;">${escapeHtml(item.typeLabel)}</td>
+              <td class="text-right">${escapeHtml(item.party)}</td>
+              <td>${physText}</td>
+              <td>${gText}</td>
+              <td>${cText}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    function fillExpenseNote(text) {
+      const el = document.getElementById("e-note");
+      el.value = text;
+      el.focus();
+    }
+
+    function focusNewExpense() {
+      cancelEditExpense(false);
+      document.getElementById("exp-form-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("e-amount").focus();
+    }
+
+    function saveExpense(e) {
+      e.preventDefault();
+      const dateVal = normalizeDateKey(document.getElementById("e-date").value);
+      const amount = parseFloat(document.getElementById("e-amount").value) || 0;
+      const note = document.getElementById("e-note").value.trim();
+
+      if (amount <= 0) return showToast("أدخل قيمة المصروف بشكل صحيح", "error");
+      if (!note) return showToast("اكتب ملاحظة توضح نوع المصروف", "error");
+
+      const expObj = {
+        id: editingExpId || nextExpId++,
+        date: dateVal,
+        amount: Math.round(amount),
+        note
+      };
+
+      if (editingExpId) {
+        const idx = expenses.findIndex(x => x.id === editingExpId);
+        if (idx !== -1) expenses[idx] = expObj;
+        cancelEditExpense(false);
+        showToast("تم تعديل المصروف وتحديث صافي الأجور", "info");
+      } else {
+        expenses.push(expObj);
+        showToast(`تم تسجيل مصروف (${fmtNum(expObj.amount)} ج.م) وخصمه من إجمالي الأجور`, "success");
+      }
+
+      selectedExpId = expObj.id;
+      document.getElementById("e-amount").value = "";
+      document.getElementById("e-note").value = "";
+      saveState();
+      renderAll();
+    }
+
+    function selectExpenseRow(id) {
+      selectedExpId = id;
+      renderExpensesTable();
+    }
+
+    function editSelectedExpense() {
+      if (!selectedExpId) return showToast("اضغط على مصروف من الجدول أولاً لتحديده", "error");
+      startEditExpense(selectedExpId);
+    }
+
+    function startEditExpense(id) {
+      const ex = expenses.find(x => x.id === id);
+      if (!ex) return;
+      editingExpId = ex.id;
+      selectedExpId = ex.id;
+      document.getElementById("e-date").value = normalizeDateKey(ex.date);
+      document.getElementById("e-amount").value = ex.amount;
+      document.getElementById("e-note").value = ex.note;
+
+      document.getElementById("exp-edit-banner").classList.remove("hidden");
+      document.getElementById("exp-edit-banner-text").textContent = `✏️ جاري تعديل مصروف: ${ex.note} (${fmtDateDisplay(ex.date)})`;
+      document.getElementById("exp-form-heading").textContent = "✏️ تعديل بند مصروفات";
+      const btn = document.getElementById("btn-exp-submit");
+      btn.className = "btn btn-edit";
+      btn.textContent = "💾 حفظ التعديل";
+      document.getElementById("exp-form-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function cancelEditExpense(clear = true) {
+      editingExpId = null;
+      document.getElementById("exp-edit-banner").classList.add("hidden");
+      document.getElementById("exp-form-heading").textContent = "💸 تسجيل مصروف جديد (يُخصم تلقائياً من إجمالي الأجور)";
+      const btn = document.getElementById("btn-exp-submit");
+      btn.className = "btn btn-add";
+      btn.textContent = "➕ إضافة المصروف وخصمه من الأجور";
+      if (clear) {
+        document.getElementById("e-amount").value = "";
+        document.getElementById("e-note").value = "";
+      }
+    }
+
+    function deleteSelectedExpense() {
+      if (!selectedExpId) return showToast("اضغط على مصروف من الجدول أولاً لتحديده", "error");
+      deleteExpenseById(selectedExpId);
+    }
+
+    function deleteExpenseById(id) {
+      const ex = expenses.find(x => x.id === id);
+      if (!ex) return;
+      if (!confirm(`نقل مصروف "${ex.note}" بقيمة ${fmtNum(ex.amount)} ج.م إلى سلة المحذوفات؟`)) return;
+
+      trashBin.unshift({
+        trashId: nextTrashId++,
+        kind: "expense",
+        deletedAt: todayISO(),
+        recordDate: ex.date,
+        title: `مصروف: ${ex.note}`,
+        summary: `${fmtNum(ex.amount)} ج.م`,
+        payload: { ...ex }
+      });
+
+      expenses = expenses.filter(x => x.id !== id);
+      if (selectedExpId === id) selectedExpId = null;
+      if (editingExpId === id) cancelEditExpense(true);
+      saveState();
+      renderAll();
+      showToast("تم نقل المصروف إلى سلة المحذوفات", "info");
+    }
+
+    function renderExpensesTable() {
+      const snap = getTotalsSnapshot();
+      document.getElementById("exp-kpi-gross-wages").textContent = `${fmtNum(snap.grossWages)} ج.م`;
+      document.getElementById("exp-kpi-total").textContent = `${fmtNum(snap.totalExpenses)} ج.م`;
+      document.getElementById("exp-kpi-count").textContent = `عدد بنود المصروفات: ${expenses.length}`;
+      document.getElementById("exp-kpi-net-wages").textContent = `${fmtNum(snap.netWages)} ج.م`;
+
+      const q = (document.getElementById("exp-search").value || "").trim().toLowerCase();
+      const sorted = [...expenses].sort(compareNewestFirst);
+      const filtered = q ? sorted.filter(ex => ex.note.toLowerCase().includes(q)) : sorted;
+
+      const tbody = document.getElementById("exp-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4">
+              <div class="empty-state">
+                <div class="e-icon">💸</div>
+                <h3>لا توجد مصروفات مسجلة حالياً</h3>
+                <p>سجّل أي مصروف مع كتابة نوعه في خانة الملاحظة وسيتم خصمه فوراً من إجمالي الأجور.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filtered.map(ex => {
+          const selClass = selectedExpId === ex.id ? "row-selected" : "";
+          return `
+            <tr class="${selClass}" onclick="selectExpenseRow(${ex.id})" ondblclick="startEditExpense(${ex.id})">
+              <td class="num">${fmtDateDisplay(ex.date)}</td>
+              <td class="text-right" style="font-weight:700;color:#881337;">
+                <span class="wh-badge exp" style="margin-left:6px;">مصروف</span>${escapeHtml(ex.note)}
+              </td>
+              <td class="num" style="color:#be123c;font-size:15px;">-${fmtNum(ex.amount)} ج.م</td>
+              <td onclick="event.stopPropagation()">
+                <div class="row-actions-cell">
+                  <button type="button" class="btn btn-edit btn-xs" onclick="startEditExpense(${ex.id})">✏️ تعديل</button>
+                  <button type="button" class="btn btn-delete btn-xs" onclick="deleteExpenseById(${ex.id})">🗑️ حذف</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("") + `
+          <tr class="total-row">
+            <td>الإجمالي</td>
+            <td class="text-right">إجمالي المصروفات المخصومة من الأجور (${filtered.length} بند)</td>
+            <td class="num" style="color:#be123c !important;">-${fmtNum(filtered.reduce((s, x) => s + Number(x.amount || 0), 0))} ج.م</td>
+            <td>—</td>
+          </tr>
+        `;
+      }
+    }
+
+    /* ================= سلة المحذوفات والاسترجاع ================= */
+    function renderTrashView() {
+      const badge = document.getElementById("trash-badge-count");
+      if (badge) badge.textContent = trashBin.length;
+
+      const q = (document.getElementById("trash-search").value || "").trim().toLowerCase();
+      const filtered = q
+        ? trashBin.filter(item =>
+            (item.title || "").toLowerCase().includes(q) ||
+            (item.summary || "").toLowerCase().includes(q)
+          )
+        : trashBin;
+
+      const tbody = document.getElementById("trash-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6">
+              <div class="empty-state">
+                <div class="e-icon">🗑️</div>
+                <h3>سلة المحذوفات فارغة</h3>
+                <p>أي عملية أو مصروف أو عميل تقوم بحذفه سيُحفظ هنا بأمان لتتمكن من استرجاعه لمكانه الأصلي.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const kindBadges = {
+        tx: `<span class="wh-badge new">📋 حركة سداد</span>`,
+        expense: `<span class="wh-badge exp">💸 مصروف</span>`,
+        customer: `<span class="wh-badge k18">👤 ملف عميل</span>`
+      };
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr style="cursor:default;">
+          <td class="num">${fmtDateDisplay(item.deletedAt)}</td>
+          <td>${kindBadges[item.kind] || item.kind}</td>
+          <td class="num">${fmtDateDisplay(item.recordDate)}</td>
+          <td class="text-right" style="font-weight:800;color:var(--navy-900);">${escapeHtml(item.title)}</td>
+          <td class="num">${escapeHtml(item.summary || "—")}</td>
+          <td>
+            <div class="row-actions-cell">
+              <button type="button" class="btn btn-add btn-xs" onclick="restoreTrashItem(${item.trashId})">♻️ استرجاع لمكانه</button>
+              <button type="button" class="btn btn-delete btn-xs" onclick="permanentDeleteTrashItem(${item.trashId})">❌ حذف نهائي</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function restoreTrashItem(trashId) {
+      const idx = trashBin.findIndex(x => x.trashId === trashId);
+      if (idx === -1) return;
+      const item = trashBin[idx];
+
+      if (item.kind === "tx" && item.payload) {
+        const tx = { ...item.payload };
+        if (transactions.some(t => t.id === tx.id)) tx.id = nextTxId++;
+        ensureCustomerExists(tx.customer);
+        transactions.push(tx);
+        activeCustomer = tx.customer;
+        selectedTxId = tx.id;
+        showToast(`تم استرجاع حركة "${tx.customer}" إلى شيت السداد والدفتر والمخزن`, "success");
+      } else if (item.kind === "expense" && item.payload) {
+        const ex = { ...item.payload };
+        if (expenses.some(e => e.id === ex.id)) ex.id = nextExpId++;
+        expenses.push(ex);
+        selectedExpId = ex.id;
+        showToast(`تم استرجاع مصروف "${ex.note}" إلى سجل المصروفات`, "success");
+      } else if (item.kind === "customer" && item.payload) {
+        const cust = item.payload.customer;
+        const txs = Array.isArray(item.payload.transactions) ? item.payload.transactions : [];
+        if (cust && cust.name) {
+          ensureCustomerExists(cust.name, cust.phone || "");
+          activeCustomer = cust.name;
+        }
+        for (const t of txs) {
+          const copy = { ...t };
+          if (transactions.some(existing => existing.id === copy.id)) copy.id = nextTxId++;
+          transactions.push(copy);
+        }
+        showToast(`تم استرجاع العميل "${cust.name}" وجميع حركاته (${txs.length})`, "success");
+      }
+
+      trashBin.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+
+    function permanentDeleteTrashItem(trashId) {
+      const item = trashBin.find(x => x.trashId === trashId);
+      if (!item) return;
+      if (!confirm(`حذف "${item.title}" نهائياً؟ لن يمكن استرجاعه بعد ذلك.`)) return;
+      trashBin = trashBin.filter(x => x.trashId !== trashId);
+      saveState();
+      renderTrashView();
+      showToast("تم الحذف النهائي من السلة", "error");
+    }
+
+    function emptyTrashAll() {
+      if (!trashBin.length) return showToast("السلة فارغة بالفعل", "info");
+      if (!confirm(`هل أنت متأكد من حذف جميع العناصر في السلة (${trashBin.length}) نهائياً؟`)) return;
+      trashBin = [];
+      saveState();
+      renderTrashView();
+      showToast("تم إفراغ سلة المحذوفات نهائياً", "error");
+    }
+
+    /* ================= بيان سداد والطباعة ================= */
+    function openReceiptForCurrentCustomer() {
+      switchView("receipt");
+      if (activeCustomer) {
+        document.getElementById("rc-name").value = activeCustomer;
+        const cuts = transactions
+          .filter(t => t.customer === activeCustomer && t.cutWeight > 0)
+          .sort(compareNewestFirst);
+        const latest = cuts[0];
+        if (latest) {
+          document.getElementById("rc-date").value = normalizeDateKey(latest.date);
+          document.getElementById("rc-w1").value = latest.cutWeight;
+          document.getElementById("rc-p1").value = latest.cutPrice;
+          document.getElementById("rc-fees").value = latest.fees || "";
+          document.getElementById("rc-extra").value = latest.note || "";
+        }
+        renderReceiptPaper();
+      }
+    }
+
+    function getReceiptState() {
+      const name = document.getElementById("rc-name").value.trim() || "—";
+      const dateStr = document.getElementById("rc-date").value;
+      const w1 = parseFloat(document.getElementById("rc-w1").value) || 0;
+      const p1 = parseFloat(document.getElementById("rc-p1").value) || 0;
+      const w2 = parseFloat(document.getElementById("rc-w2").value) || 0;
+      const p2 = parseFloat(document.getElementById("rc-p2").value) || 0;
+      const fees = parseFloat(document.getElementById("rc-fees").value) || 0;
+      const bank = document.getElementById("rc-bank").value.trim();
+      const extra = document.getElementById("rc-extra").value.trim();
+      const rows = [];
+      let total = 0;
+      if (w1 > 0) { const v1 = Math.round(w1 * p1); total += v1; rows.push({ w: w1, p: p1, v: v1, isFee: false }); }
+      if (w2 > 0) { const v2 = Math.round(w2 * p2); total += v2; rows.push({ w: w2, p: p2, v: v2, isFee: false }); }
+      if (fees > 0) { total += fees; rows.push({ w: 0, p: 0, v: fees, isFee: true }); }
+      return { name, dateStr, rows, total, bank, extra };
+    }
+
+    function renderReceiptPaper() {
+      const st = getReceiptState();
+      document.getElementById("rp-name").textContent = st.name;
+      document.getElementById("rp-date").textContent = fmtDateDisplay(st.dateStr);
+      document.getElementById("rp-bank-badge").textContent = st.bank || "تسوية خزنة";
+
+      document.getElementById("rp-tbody").innerHTML = st.rows.length
+        ? st.rows.map(r => r.isFee
+            ? `<tr><td colspan="2">أجرة / مصنعية</td><td class="num">${fmtNum(r.v)}</td></tr>`
+            : `<tr><td class="num">${fmtNum(r.w, 2)} جم</td><td class="num">${fmtNum(r.p)}</td><td class="num">${fmtNum(r.v)}</td></tr>`
+          ).join("")
+        : `<tr><td colspan="3" style="color:var(--muted);">أدخل الوزن والسعر من النموذج الجانبي</td></tr>`;
+
+      document.getElementById("rp-grand-total").textContent = `${fmtNum(st.total)} ج.م`;
+      document.getElementById("rp-extra-box").textContent = st.extra ? `ملاحظات: ${st.extra}` : "—";
+    }
+
+    function copyReceiptWhatsApp() {
+      const st = getReceiptState();
+      const lines = [
+        `✦ *Kiro • Besho • Bob* ✦`,
+        `🧾 *بيان سداد*`,
+        `الاسم: *${st.name}*`,
+        `التاريخ: ${fmtDateDisplay(st.dateStr)}`,
+        `──────────────`
+      ];
+      for (const r of st.rows) {
+        if (r.isFee) lines.push(`• أجرة / مصنعية: *${fmtNum(r.v)} ج.م*`);
+        else lines.push(`• ${fmtNum(r.w, 2)} جم × ${fmtNum(r.p)} = *${fmtNum(r.v)} ج.م*`);
+      }
+      lines.push(`──────────────`);
+      lines.push(`💰 *الإجمالي: ${fmtNum(st.total)} ج.م*`);
+      if (st.bank) lines.push(`🏦 ${st.bank}`);
+      if (st.extra) lines.push(`📝 ${st.extra}`);
+
+      const txt = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("تم نسخ بيان السداد جاهزاً للواتساب", "success"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("تم نسخ بيان السداد جاهزاً للواتساب", "success");
+      }
+    }
+
+    function openModernPrintWindow(title, bodyHtml) {
+      const win = window.open("", "_blank", "width=980,height=760");
+      if (!win) return showToast("اسمح بفتح النوافذ المنبثقة لطباعة PDF", "error");
+      win.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>${escapeHtml(title)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif; color: #0f172a; background: #fff; padding: 14px; }
+    .pdf-header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(100deg, #060b19 0%, #162452 100%);
+      color: #fff; padding: 18px 24px; border-radius: 12px;
+      border-bottom: 4px solid #f59e0b; margin-bottom: 18px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .pdf-brand { font-family: 'Cinzel', Georgia, serif; font-size: 22px; font-weight: 900; color: #fde68a; letter-spacing: 2px; direction: ltr; }
+    .pdf-sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+    .pdf-doc-badge { background: rgba(252,211,77,0.16); border: 1px solid #fcd34d; color: #fef08a; padding: 6px 14px; border-radius: 9px; font-size: 14px; font-weight: 800; }
+    .meta-strip {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 11px 16px; margin-bottom: 16px; font-size: 14px; font-weight: 700;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+    th { background: #0d1633; color: #fde68a; padding: 9px 7px; border: 1px solid #0d1633; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    td { padding: 8px 7px; border: 1px solid #cbd5e1; text-align: center; }
+    tbody tr:nth-child(even) { background: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .num { direction: ltr; unicode-bidi: embed; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .ink-blue td { color: #1d4ed8; }
+    .ink-red td { color: #b91c1c; }
+    .text-right { text-align: right !important; }
+    .bal-col { background: #f1f5f9 !important; color: #0f172a !important; font-weight: 800; }
+    .total-row td { background: #fef3c7 !important; color: #060b19 !important; font-weight: 900; border-top: 2px solid #f59e0b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    .sum-box { border: 2px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sum-box.gold { background: #fffbeb; border-color: #f59e0b; }
+    .sum-box.cash { background: #f0f9ff; border-color: #0ea5e9; }
+    .sum-lbl { font-size: 14px; font-weight: 800; color: #334155; }
+    .sum-val { font-size: 19px; font-weight: 900; direction: ltr; color: #0f172a; }
+    .grand-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0d1633; color: #fde68a; border-radius: 10px; padding: 14px 20px;
+      font-size: 19px; font-weight: 900; margin-top: 10px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .pdf-footer {
+      margin-top: 24px; padding-top: 10px; border-top: 1px solid #cbd5e1;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 11px; color: #475569;
+    }
+    .pdf-copy { direction: ltr; font-weight: 700; color: #0d1633; }
+  </style>
+</head>
+<body>
+  ${bodyHtml}
+  <div class="pdf-footer">
+    <span class="pdf-copy">Copyright (c) 2026 RuknSoft. Owned by The A.K. Engineering Duo. All rights reserved.</span>
+    <span>Brand: RuknSoft • تاريخ الإصدار: ${fmtDateDisplay(todayISO())}</span>
+  </div>
+  <script>
+    window.onload = function() {
+      setTimeout(function() { window.print(); }, 250);
+    };
+  <\/script>
+</body>
+</html>`);
+      win.document.close();
+    }
+
+    function exportLedgerPDF() {
+      if (!activeCustomer) return showToast("اختر عميلاً أولاً لطباعة كشف حسابه", "error");
+      const asOf = document.getElementById("ledger-as-of").value;
+      const { rows, finalGold, finalCash } = computeCustomerLedgerRows(activeCustomer, asOf);
+      const sp = splitGramsMilli(finalGold);
+
+      const rowsHtml = rows.length
+        ? rows.map(({ tx, g21, runGold, runCash }) => {
+            const s = g21 > 0 ? splitGramsMilli(g21) : null;
+            let details = (tx.type === "wage" ? "[أجرة] " : "") + escapeHtml(tx.note);
+            if (tx.cutWeight) details += ` (${fmtNum(tx.cutWeight, 2)} جم × ${fmtNum(tx.cutPrice)})`;
+            else if (tx.assayWeight) details += ` (سبيكة ${fmtNum(tx.assayWeight, 2)} × ${tx.assay} ÷ 875)`;
+            else if (tx.kasrWeight && tx.assay && tx.assay !== 875) details += ` (كسر ${fmtNum(tx.kasrWeight, 2)} × ${tx.assay} ÷ 875)`;
+            else if (tx.c18) details += ` (ع18: ${fmtNum(tx.c18, 2)} جم)`;
+            else if (tx.c24) details += ` (ع24: ${fmtNum(tx.c24, 2)} جم)`;
+            return `
+              <tr class="ink-${tx.ink}">
+                <td class="num">${s ? s.m : "—"}</td>
+                <td class="num">${s ? s.g : "—"}</td>
+                <td class="text-right">${details}</td>
+                <td class="num">${tx.cash ? fmtNum(tx.cash) : "—"}</td>
+                <td class="num">${fmtDateDisplay(tx.date)}</td>
+                <td class="num bal-col">${fmtNum(runGold, 3)}</td>
+                <td class="num bal-col">${fmtNum(runCash)}</td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="7" style="padding:20px;color:#64748b;">لا توجد حركات مسجلة</td></tr>`;
+
+      const gLabel = finalGold > 0.001 ? "صافي الذهب (عليه)" : (finalGold < -0.001 ? "صافي الذهب (له)" : "الذهب متصفر");
+      const cLabel = finalCash > 0 ? "صافي النقدية (عليه)" : (finalCash < 0 ? "صافي النقدية (له)" : "النقدية متصفرة");
+
+      const html = `
+        <div class="pdf-header">
+          <div>
+            <div class="pdf-brand">Kiro • Besho • Bob</div>
+            <div class="pdf-sub">كشف حساب عميل تفصيلي (مرتب من الأحدث إلى الأقدم)</div>
+          </div>
+          <div class="pdf-doc-badge">دفتر حساب العميل</div>
+        </div>
+        <div class="meta-strip">
+          <div>اسم العميل: <span style="color:#1d4ed8;font-size:16px;">${escapeHtml(activeCustomer)}</span></div>
+          <div>${asOf ? `حتى تاريخ: ${fmtDateDisplay(asOf)}` : `تاريخ الطباعة: ${fmtDateDisplay(todayISO())}`}</div>
+          <div>عدد الحركات: ${rows.length}</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>مللي</th>
+              <th>جرام</th>
+              <th>صنف / تفاصيل الحركة</th>
+              <th>نقدية (ج.م)</th>
+              <th>تاريخ</th>
+              <th>رصيد الذهب (ع21)</th>
+              <th>رصيد النقدية</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+            <tr class="total-row">
+              <td class="num">${sp.m}</td>
+              <td class="num">${sp.g}</td>
+              <td class="text-right">صافي الرصيد النهائي</td>
+              <td class="num">${fmtNum(Math.abs(finalCash))}</td>
+              <td>—</td>
+              <td class="num">${fmtNum(finalGold, 3)} جم</td>
+              <td class="num">${fmtNum(finalCash)} ج.م</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="summary-grid">
+          <div class="sum-box gold">
+            <span class="sum-lbl">${gLabel}</span>
+            <span class="sum-val">${fmtNum(Math.abs(finalGold), 3)} جم</span>
+          </div>
+          <div class="sum-box cash">
+            <span class="sum-lbl">${cLabel}</span>
+            <span class="sum-val">${fmtNum(Math.abs(finalCash))} ج.م</span>
+          </div>
+        </div>
+      `;
+      openModernPrintWindow(`كشف حساب - ${activeCustomer}`, html);
+    }
+
+    function exportReceiptPDF() {
+      const st = getReceiptState();
+      const rowsHtml = st.rows.length
+        ? st.rows.map(r => r.isFee
+            ? `<tr><td colspan="2" style="font-weight:800;">أجرة / مصنعية</td><td class="num">${fmtNum(r.v)} ج.م</td></tr>`
+            : `<tr><td class="num">${fmtNum(r.w, 2)} جم</td><td class="num">${fmtNum(r.p)}</td><td class="num">${fmtNum(r.v)} ج.م</td></tr>`
+          ).join("")
+        : `<tr><td colspan="3" style="padding:18px;color:#64748b;">لا توجد بنود مدخلة</td></tr>`;
+
+      const html = `
+        <div class="pdf-header">
+          <div>
+            <div class="pdf-brand">Kiro • Besho • Bob</div>
+            <div class="pdf-sub">إيصال تسوية وزن ونقدية</div>
+          </div>
+          <div class="pdf-doc-badge">بيان سداد</div>
+        </div>
+        <div class="meta-strip">
+          <div>الاسم / <span style="color:#1d4ed8;font-size:17px;">${escapeHtml(st.name)}</span></div>
+          <div>التاريخ: <span class="num">${fmtDateDisplay(st.dateStr)}</span></div>
+          ${st.bank ? `<div style="color:#047857;">🏦 ${escapeHtml(st.bank)}</div>` : ""}
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>الوزن (جرام)</th>
+              <th>السعر</th>
+              <th>النقدية (ج.م)</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="grand-bar">
+          <span>الإجمالي النهائي</span>
+          <span class="num">${fmtNum(st.total)} ج.م</span>
+        </div>
+        ${st.extra ? `<div class="meta-strip" style="margin-top:14px;font-weight:600;color:#475569;">ملاحظات: ${escapeHtml(st.extra)}</div>` : ""}
+      `;
+      openModernPrintWindow(`بيان سداد - ${st.name}`, html);
+    }
+
+    function openCalcModal() {
+      document.getElementById("modal-calc").classList.add("open");
+      runQuickCalc();
+    }
+    function closeCalcModal() {
+      document.getElementById("modal-calc").classList.remove("open");
+    }
+    function setQuickAssay(val) {
+      document.getElementById("mc-assay").value = val;
+      runQuickCalc();
+    }
+    function runQuickCalc() {
+      const w = parseFloat(document.getElementById("mc-weight").value) || 0;
+      const a = parseFloat(document.getElementById("mc-assay").value) || 875;
+      const res = (w * a) / 875;
+      const sp = splitGramsMilli(res);
+      document.getElementById("mc-out").textContent = `${fmtNum(res, 3)} جم`;
+      document.getElementById("mc-split").textContent = `${sp.g} جرام و ${sp.m} مللي (عيار 21)`;
+    }
+
+    (async function init() {
+      await loadState();
+      const t = todayISO();
+      document.getElementById("f-date").value = t;
+      document.getElementById("e-date").value = t;
+      document.getElementById("rc-date").value = t;
+      onMoveTypeChange(false);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
